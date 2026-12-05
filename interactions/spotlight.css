@@ -1,0 +1,47 @@
+/* interactions/spotlight.css
+ * [data-spotlight]: una luz suave sigue al puntero sobre el elemento.
+ * Configuración: --spotlight-size (tokens/interactions-extra.css) y
+ * --spotlight-color (sigue al tema). Sin JS o en touch no hay luz: el
+ * component queda igual.
+ */
+
+/* Estado: lo escribe spotlight.js por instancia (inherits: false) */
+@property --spotlight-x {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --spotlight-y {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@layer interactions {
+	[data-spotlight] {
+		position: relative;
+		isolation: isolate;
+	}
+
+	/* Debajo del contenido, encima del fondo del elemento */
+	[data-spotlight]::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: var(--z-below);
+		border-radius: inherit;
+		pointer-events: none;
+		background: radial-gradient(
+			var(--spotlight-size) circle at var(--spotlight-x) var(--spotlight-y),
+			var(--spotlight-color),
+			transparent
+		);
+		opacity: 0;
+		transition: opacity var(--duration-slow) var(--ease-out);
+	}
+
+	[data-spotlight].is-lit::after {
+		opacity: 1;
+	}
+}

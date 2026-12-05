@@ -1,0 +1,63 @@
+/* components/scroll-hint.css
+ * Indicador "desliza hacia abajo": un ratón con la rueda que baja.
+ *   <a class="scroll-hint" href="#siguiente"> span.scroll-hint__mouse (aria-hidden) + span texto </a>
+ */
+@layer components {
+	.scroll-hint {
+		display: inline-grid;
+		justify-items: center;
+		gap: var(--space-2xs);
+		color: var(--color-text-muted);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		text-decoration: none;
+		border-radius: var(--radius-md);
+		transition: color var(--duration-base) var(--ease-standard);
+	}
+
+	@media (hover: hover) {
+		.scroll-hint:hover {
+			color: var(--color-text);
+		}
+	}
+
+	.scroll-hint:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.scroll-hint__mouse {
+		position: relative;
+		inline-size: var(--scroll-hint-width);
+		block-size: var(--scroll-hint-height);
+		border: var(--underline-thickness) solid currentColor;
+		border-radius: var(--radius-pill);
+	}
+
+	.scroll-hint__mouse::before {
+		content: '';
+		position: absolute;
+		inset-block-start: var(--space-2xs);
+		inset-inline: 0;
+		inline-size: var(--scroll-hint-dot);
+		aspect-ratio: var(--ratio-square);
+		margin-inline: auto;
+		border-radius: var(--radius-circle);
+		background: currentColor;
+		animation: scroll-hint var(--scroll-hint-duration) var(--ease-in-out-sine) infinite;
+	}
+
+	@keyframes scroll-hint {
+		to {
+			opacity: 0;
+			translate: 0 var(--scroll-hint-travel);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.scroll-hint__mouse::before {
+			animation: none;
+		}
+	}
+}

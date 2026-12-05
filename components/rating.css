@@ -1,0 +1,63 @@
+/* components/rating.css
+ * Nivel en puntos (1 a 5) con su etiqueta: lenguajes, herramientas.
+ *   <div class="rating">
+ *     span.rating__label
+ *     span.rating__dots[role="img"][aria-label="Nivel 4 de 5"] >
+ *       span.rating__dot.is-on (style="--dot: 0") … span.rating__dot
+ *   </div>
+ * Con data-appear, los puntos se encienden en cascada al entrar en pantalla.
+ */
+@layer components {
+	.rating {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-sm);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+	}
+
+	.rating__label {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		font-weight: var(--weight-semibold);
+	}
+
+	.rating__dots {
+		display: inline-flex;
+		flex-shrink: 0;
+		gap: var(--space-3xs);
+	}
+
+	.rating__dot {
+		inline-size: var(--rating-dot);
+		aspect-ratio: var(--ratio-square);
+		border: var(--border-width) solid var(--color-border-strong);
+		border-radius: var(--radius-circle);
+		background: transparent;
+		transition:
+			background-color var(--duration-slow) var(--ease-out),
+			border-color var(--duration-slow) var(--ease-out),
+			scale var(--duration-slow) var(--ease-spring);
+		transition-delay: calc(var(--dot, 0) * var(--rating-stagger));
+	}
+
+	.rating__dot.is-on {
+		border-color: var(--color-primary);
+		background: var(--color-primary);
+	}
+
+	.rating.is-appear-pending .rating__dot.is-on {
+		border-color: var(--color-border-strong);
+		background: transparent;
+		scale: var(--rating-pending-scale);
+	}
+
+	@media (forced-colors: active) {
+		.rating__dot.is-on {
+			background: CanvasText;
+		}
+	}
+}

@@ -1,0 +1,351 @@
+/* tokens/components.css
+ * Tokens propios de los components y sections que no existen en semantic.css:
+ * tamaño display, contenedor ancho, proporciones de imagen, navbar, marquee, etc.
+ * Mismo patrón que semantic.css: valores por defecto en :root y, en
+ * :root, [data-theme], lo que depende de otros tokens (se recalcula por tema).
+ * Ningún token se llama --color-*: los colores base siguen siendo solo los de
+ * semantic.css (D12); aquí solo hay mezclas de ellos.
+ */
+@layer tokens {
+	:root {
+		/* ---------- Tipografía display (hero) ---------- */
+		--text-display-min: 2.75;
+		--text-display-max: 5.5;
+		--line-height-display: 1.02;
+		--letter-spacing-display: -0.035em;
+		--letter-spacing-eyebrow: 0.16em;
+		--measure-text: 60ch;
+		--measure-heading: 18ch;
+
+		/* ---------- Layout ---------- */
+		--container-wide: 1200px;
+		--section-padding-block: clamp(4rem, 10vw, 8rem);
+		--section-padding-inline: clamp(1rem, 4vw, 2rem);
+		--hero-min-height: 90svh;
+		--hero-col-min: 320px;
+		--split-col-min: 300px;
+		--auto-grid-min: 260px;
+		--feature-grid-min: 220px;
+
+		/* ---------- Capas ----------
+		 * Debajo del contenido pero encima del fondo, dentro de un elemento con
+		 * isolation: isolate (luz del spotlight, ripple de press). */
+		--z-below: -1;
+
+		/* ---------- Formas ---------- */
+		--radius-xl: 32px;
+		--radius-circle: 50%;
+		/* Una columna que nunca crece más que su contenedor (min 0 en lugar de min-content) */
+		--grid-fill: minmax(0, 1fr);
+		/* Relleno de tarjetas grandes (feature-card, cv-block): menos en teléfono */
+		--card-padding: clamp(var(--space-sm), 5vw, var(--space-lg));
+		/* Botones de ícono e interruptor: círculo por defecto, cada tema lo cambia */
+		--radius-control-round: var(--radius-circle);
+		--ratio-portrait: 4 / 5;
+		--ratio-landscape: 16 / 10;
+		--ratio-square: 1;
+
+		/* ---------- Iconos y marca ---------- */
+		--icon-size: 1.25rem;
+		--icon-size-lg: 1.75rem;
+		--brand-mark-size: 2.5rem;
+		--feature-icon-box: 3rem;
+		--badge-dot-size: 0.5rem;
+		--seal-size: min(23rem, 72vw);
+		--seal-ring-duration: 40s;
+		--seal-mark-scale: 0.52;
+
+		/* ---------- Enlace para saltar al contenido ---------- */
+		--skip-link-shift: calc(-100% - 2rem);
+
+		/* ---------- Navbar y vidrio ---------- */
+		--navbar-height: 4.5rem;
+		--glass-blur: 14px;
+
+		/* ---------- Marquee ---------- */
+		--marquee-duration: 38s;
+		--marquee-shift: -100%;
+
+		/* ---------- Hero y collage ---------- */
+		--hero-visual-size: min(34rem, 100%);
+		--hero-photo-size: clamp(7rem, 14vw, 11rem);
+
+		/* ---------- Imágenes, iconos y texto ---------- */
+		--photo-zoom: 1.06;
+		--icon-stroke: 1.75;
+		--underline-offset: 0.25em;
+		--turn-full: 1turn;
+		--brand-hover-rotation: -12deg;
+		--badge-pulse-scale: 0.7;
+		--ease-linear: linear;
+		--ease-in-out-sine: cubic-bezier(0.37, 0, 0.63, 1);
+
+		/* ---------- Movimiento de components ---------- */
+		--lift-distance: -4px;
+		/* Duración casi nula para el reset de prefers-reduced-motion (0 no dispara transitionend) */
+		--duration-instant: 0.01ms;
+		--duration-slower: 600ms;
+		--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+		/* ---------- Títulos en mayúsculas ---------- */
+		--letter-spacing-caps: 0.04em;
+
+		/* ---------- Marca con logotipo en imagen ---------- */
+		--brand-logo-height: 3rem;
+
+		/* ---------- Línea segmentada de colores (rainbow-rule) ---------- */
+		--rainbow-rule-width: min(16rem, 100%);
+		--rainbow-rule-height: 3px;
+		--rainbow-rule-height-lg: 6px;
+
+		/* ---------- Tinte suave de un acento sobre una superficie ---------- */
+		--tint-amount: 14%;
+		--tint-amount-strong: 24%;
+
+		/* ---------- Product card ---------- */
+		--ratio-product: 5 / 4;
+		--product-card-img-size: 78%;
+
+		/* ---------- Value card ---------- */
+		--value-card-bar: 6px;
+
+		/* ---------- Brand art (formas orgánicas del hero) ---------- */
+		--brand-art-duration: 48s;
+		--brand-art-duration-alt: 64s;
+		--brand-art-badge-size: 58%;
+		--brand-art-logo-size: 70%;
+		--brand-art-shape-1: 62% 38% 54% 46% / 44% 58% 42% 56%;
+		--brand-art-shape-2: 40% 60% 35% 65% / 58% 40% 60% 42%;
+		--brand-art-shape-3: 55% 45% 66% 34% / 38% 62% 38% 62%;
+		--brand-art-shape-4: 48% 52% 40% 60% / 62% 46% 54% 38%;
+		--brand-art-inset-1: 2% 20% 24% 4%;
+		--brand-art-inset-2: 18% 2% 8% 26%;
+		--brand-art-inset-3: 36% 30% 0 6%;
+		--brand-art-inset-4: 6% 8% 44% 46%;
+		--brand-art-turn: -1turn;
+	}
+
+	/* Derivados: se recalculan en cada tema, igual que en semantic.css */
+	:root,
+	[data-theme] {
+		--text-display: clamp(
+			calc(var(--text-display-min) * 1rem),
+			calc(var(--text-display-min) * 1rem + (var(--text-display-max) - var(--text-display-min)) * (100vw - var(--fluid-viewport-min) * 1rem) / (var(--fluid-viewport-max) - var(--fluid-viewport-min))),
+			calc(var(--text-display-max) * 1rem)
+		);
+
+		/* Superficie translúcida (vidrio): navbar, etiquetas sobre fotos */
+		--glass-bg: color-mix(in oklab, var(--color-bg) 78%, transparent);
+		/* Halo decorativo detrás de la marca del hero */
+		--glow-color: color-mix(in oklab, var(--color-secondary) 28%, transparent);
+		/* Foco por dentro del borde (elementos con overflow que recortaría el anillo) */
+		--focus-ring-inset: calc(var(--focus-ring-width) * -1);
+		/* Línea decorativa (separadores de la marquee, subrayados) */
+		--accent-line: var(--color-secondary);
+		/* Sombra de las tarjetas al levantarse */
+		--shadow-hover: 0 24px 60px color-mix(in oklab, var(--color-text) 18%, transparent);
+
+		/* Acentos decorativos (líneas, bloques, ilustraciones; nunca texto).
+		 * Por defecto salen de los colores del tema; un tema con paleta propia
+		 * (nuevo-mundo) los reasigna con valores directos. */
+		--accent-1: var(--color-primary);
+		--accent-2: var(--color-secondary);
+		--accent-3: var(--color-danger);
+		--accent-4: var(--color-warning);
+		--accent-5: var(--color-success);
+		--accent-6: var(--color-info);
+		--accent-7: var(--color-primary);
+		--accent-8: var(--color-secondary);
+
+		/* Línea segmentada: ocho tramos con un hueco entre ellos (como los
+		 * subrayados del manual de Nuevo Mundo) */
+		--rainbow-gradient: linear-gradient(
+			to right,
+			var(--accent-1) 0 11.1%, transparent 11.1% 12.7%,
+			var(--accent-2) 12.7% 23.8%, transparent 23.8% 25.4%,
+			var(--accent-3) 25.4% 36.5%, transparent 36.5% 38.1%,
+			var(--accent-4) 38.1% 49.2%, transparent 49.2% 50.8%,
+			var(--accent-5) 50.8% 61.9%, transparent 61.9% 63.5%,
+			var(--accent-6) 63.5% 74.6%, transparent 74.6% 76.2%,
+			var(--accent-7) 76.2% 87.3%, transparent 87.3% 88.9%,
+			var(--accent-8) 88.9% 100%
+		);
+
+		/* Color de acento de cada instancia (style="--product-card-accent: var(--accent-3)") */
+		--product-card-accent: var(--accent-1);
+		--value-card-accent: var(--accent-1);
+		--feature-card-accent: var(--color-secondary);
+		--feature-card-on-accent: var(--color-surface-raised);
+	}
+
+	/* ================================================================
+	 * Piezas del portafolio (switch, selector de temas, proyectos, línea
+	 * de tiempo, formulario, toasts…). Mismo patrón: valores en :root y lo
+	 * que depende de otros tokens en :root, [data-theme].
+	 * ================================================================ */
+	:root {
+		/* ---------- Switch (interruptor con role="switch") ---------- */
+		--switch-width: 3.5rem;
+		--switch-height: 2rem;
+		--switch-thumb-size: 1.5rem;
+		--switch-gap: 0.25rem;
+		--switch-icon-size: 1rem;
+
+		/* ---------- Segmented (grupo de opciones con indicador que se desliza) ---------- */
+		--segmented-pad: 0.25rem;
+
+		/* ---------- Popover y selector de temas ---------- */
+		--popover-width: min(24rem, calc(100vw - 2rem));
+		--popover-shift: -0.5rem;
+		--popover-scale: 0.96;
+		--popover-max-height: calc(100svh - var(--navbar-height) - 3rem);
+		--swatch-size: 1.125rem;
+		--swatch-overlap: -0.375rem;
+		--theme-option-check: 1.25rem;
+
+		/* ---------- Barra de progreso del scroll ---------- */
+		--scroll-progress-height: 3px;
+
+		/* ---------- Botón de ícono y botón flotante ---------- */
+		--icon-button-size: 2.75rem;
+		--fab-offset: 1.5rem;
+		--fab-hidden-shift: calc(100% + 2rem);
+
+		/* ---------- Project card ---------- */
+		--ratio-project: 16 / 10;
+		--project-card-zoom: 1.08;
+
+		/* ---------- Línea de tiempo ---------- */
+		--timeline-line: 2px;
+		--timeline-dot: 1rem;
+		--timeline-dot-ring: 4px;
+		--timeline-indent: 2.5rem;
+
+		/* ---------- Medidor de habilidad ---------- */
+		--meter-height: 0.5rem;
+
+		/* ---------- Ventana de código ---------- */
+		--code-window-dot: 0.75rem;
+		--text-code: 0.875rem;
+		--line-height-code: 1.75;
+		--caret-width: 2px;
+		--caret-blink: 1s;
+
+		/* ---------- Avatar con anillo giratorio ---------- */
+		--avatar-size: min(18rem, 72vw);
+		--avatar-ring-width: 6px;
+		--avatar-ring-duration: 8s;
+		--avatar-orbit-duration: 16s;
+		--avatar-orbit-dot: 0.875rem;
+		--avatar-orbit-inset: -1.25rem;
+		--avatar-monogram-size: 0.32;
+
+		/* ---------- Aurora (fondo animado del hero) ---------- */
+		--aurora-blur: 72px;
+		--aurora-opacity: 0.5;
+		--aurora-duration: 24s;
+		--aurora-size: min(38rem, 90vw);
+		--aurora-drift-x: 8vw;
+		--aurora-drift-y: 6vh;
+		--aurora-drift-x-neg: -8vw;
+		--aurora-drift-y-neg: -6vh;
+		--aurora-scale: 1.18;
+		--aurora-pos-1: -10% auto auto -8%;
+		--aurora-pos-2: 20% -12% auto auto;
+		--aurora-pos-3: auto auto -18% 24%;
+
+		/* ---------- Campo de formulario con etiqueta flotante ---------- */
+		--field-label-scale: 0.78;
+		--field-label-lift: -0.9rem;
+		--field-textarea-height: 9rem;
+
+		/* ---------- Toast ---------- */
+		--toast-shift: 1rem;
+		--toast-max-width: min(26rem, calc(100vw - 2rem));
+
+		/* ---------- Indicador de scroll ---------- */
+		--scroll-hint-width: 1.5rem;
+		--scroll-hint-height: 2.375rem;
+		--scroll-hint-dot: 0.375rem;
+		--scroll-hint-travel: 0.75rem;
+		--scroll-hint-duration: 1.8s;
+
+		/* ---------- Texto con degradado animado ---------- */
+		--gradient-size: 200% 100%;
+		--gradient-duration: 6s;
+		--gradient-end: 100% 50%;
+
+		/* ---------- Enlace con subrayado que crece ---------- */
+		--underline-thickness: 2px;
+
+		/* ---------- Tarjeta de tema ---------- */
+		--theme-card-bar: 0.375rem;
+
+		/* ---------- Bento ---------- */
+		--bento-row: minmax(11rem, auto);
+		--bento-col-min: 15rem;
+		--bento-span: 2;
+
+		/* ---------- Valores por defecto de variables por instancia ---------- */
+		--segmented-count: 2;
+		--segmented-index: 0;
+		--meter-value: 0;
+		--meter-duration: 1.2s;
+
+		/* ---------- Selector de temas ---------- */
+		--theme-option-min: 9.5rem;
+		--theme-card-palette-height: 2.75rem;
+
+		/* ---------- Línea de tiempo: posiciones ---------- */
+		--timeline-line-offset: 0.4375rem;
+		--timeline-dot-start: -2.5rem;
+		--timeline-dot-top: 1.6rem;
+		--timeline-dot-hover: 1.35;
+
+		/* ---------- Ventana de código ---------- */
+		--code-tab-size: 2;
+		--code-line-stagger: 110ms;
+		--code-line-shift: -0.75rem;
+		--caret-height: 1.15em;
+
+		/* ---------- Avatar: posición de los puntos de la órbita ---------- */
+		--avatar-orbit-dot-offset: -0.4375rem;
+
+		/* ---------- Aurora: retraso y rejilla de puntos ---------- */
+		--aurora-delay: -9s;
+		--aurora-grid-size: 28px;
+		--aurora-grid-dot: 1px;
+		--aurora-grid-mask: radial-gradient(ellipse at center, black 20%, transparent 72%);
+
+		/* ---------- Brillo que cruza un botón ---------- */
+		--shine-from: -120%;
+		--shine-to: 120%;
+		--shine-duration: 900ms;
+
+		/* ---------- Formulario ---------- */
+		--form-field-min: 15rem;
+
+		/* ---------- CV: nivel con puntos, ícono de bloque ---------- */
+		--rating-dot: 0.75rem;
+		--rating-stagger: 70ms;
+		--rating-pending-scale: 0.4;
+		--cv-icon-box: 2.5rem;
+		--cv-grid-min: 18rem;
+	}
+
+	:root,
+	[data-theme] {
+		--switch-travel: calc(var(--switch-width) - var(--switch-thumb-size) - var(--switch-gap) - var(--switch-gap) - var(--border-width) - var(--border-width));
+		--text-gradient: linear-gradient(100deg, var(--color-primary-text), var(--color-secondary-text), var(--color-primary-text));
+		--project-card-overlay: linear-gradient(to top, color-mix(in oklab, var(--color-bg) 70%, transparent), transparent);
+		--aurora-1: var(--accent-1);
+		--aurora-2: var(--accent-2);
+		--aurora-3: var(--accent-6);
+		--meter-gradient: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+		--timeline-fill: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
+		--project-card-accent: var(--accent-1);
+		--shine-gradient: linear-gradient(110deg, transparent 30%, color-mix(in oklab, white 35%, transparent) 50%, transparent 70%);
+		--aurora-grid-color: color-mix(in oklab, var(--color-text) 14%, transparent);
+		--ring-gradient: conic-gradient(from 0deg, var(--color-primary), var(--color-secondary), var(--color-info), var(--color-primary));
+	}
+}

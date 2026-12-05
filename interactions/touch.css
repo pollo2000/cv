@@ -1,0 +1,32 @@
+/* interactions/touch.css
+ * Equivalente táctil de los hover: en pantallas sin hover, las tarjetas y los
+ * botones responden al tocarlos (:active) con el mismo aspecto que el hover.
+ * Los hover de cada component viven en @media (hover: hover), así que en
+ * táctil no se quedan "pegados" después de tocar.
+ */
+@layer interactions {
+	@media (hover: none) {
+		.project-card:active,
+		.feature-card:active,
+		.theme-card:active,
+		.cv-block:active,
+		.timeline__card:active {
+			border-color: var(--color-border-strong);
+			box-shadow: var(--shadow-md);
+		}
+
+		.project-card:active .project-card__media::after {
+			opacity: 1;
+		}
+
+		.button:active .button__icon {
+			translate: var(--space-3xs) 0;
+		}
+
+		.chip:active,
+		.link-list__link:active,
+		.text__link:active {
+			opacity: var(--opacity-muted);
+		}
+	}
+}

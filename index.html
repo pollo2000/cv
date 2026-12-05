@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es" style="--page-scroll-offset: var(--navbar-height)" data-theme="tokio" data-theme-default="tokio" data-theme-map='{"tokio": ["tokio-dia", "tokio"], "cappuccino": ["cappuccino", "cappuccino-noche"], "matcha": ["matcha", "matcha-noche"], "sakura": ["sakura", "sakura-noche"], "oceano": ["oceano", "oceano-noche"], "sol": ["sol", "sol-noche"]}' data-print-theme="cappuccino" data-i18n-src="i18n/{lang}.json">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title data-i18n="meta.title">Roy Luna · Desarrollo web</title>
+	<meta name="description" content="Portafolio y CV de Roy Luna: estudiante de Ingeniería en Desarrollo de Software en Tecmilenio y desarrollador web freelance en Querétaro." data-i18n-attr="content:meta.description">
+	<meta name="theme-color" content="#0D0B1A">
+	<meta property="og:title" content="Roy Luna · Portafolio">
+	<meta property="og:type" content="website">
+	<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+	<!-- Orden de capas: siempre primero -->
+	<link rel="stylesheet" href="moons.css">
+
+	<!-- tokens y temas (los temas después de semantic.css, D12) -->
+	<link rel="stylesheet" href="tokens/semantic.css">
+	<link rel="stylesheet" href="tokens/components.css">
+	<link rel="stylesheet" href="tokens/interactions.css">
+	<link rel="stylesheet" href="tokens/interactions-extra.css">
+	<link rel="stylesheet" href="themes/tokio/tokens.css">
+	<link rel="stylesheet" href="themes/cappuccino/tokens.css">
+	<link rel="stylesheet" href="themes/matcha/tokens.css">
+	<link rel="stylesheet" href="themes/sakura/tokens.css">
+	<link rel="stylesheet" href="themes/oceano/tokens.css">
+	<link rel="stylesheet" href="themes/sol/tokens.css">
+	<link rel="stylesheet" href="themes/tokio/fonts.css">
+	<link rel="stylesheet" href="themes/cappuccino/fonts.css">
+	<link rel="stylesheet" href="themes/matcha/fonts.css">
+
+	<!-- base -->
+	<link rel="stylesheet" href="base/theme.css">
+	<link rel="stylesheet" href="base/reset.css">
+
+	<!-- components -->
+	<link rel="stylesheet" href="components/skip-link.css">
+	<link rel="stylesheet" href="components/scroll-progress.css">
+	<link rel="stylesheet" href="components/brand.css">
+	<link rel="stylesheet" href="components/navbar.css">
+	<link rel="stylesheet" href="components/segmented.css">
+	<link rel="stylesheet" href="components/switch.css">
+	<link rel="stylesheet" href="components/icon-button.css">
+	<link rel="stylesheet" href="components/popover.css">
+	<link rel="stylesheet" href="components/theme-picker.css">
+	<link rel="stylesheet" href="components/aurora.css">
+	<link rel="stylesheet" href="components/badge.css">
+	<link rel="stylesheet" href="components/eyebrow.css">
+	<link rel="stylesheet" href="components/heading.css">
+	<link rel="stylesheet" href="components/text.css">
+	<link rel="stylesheet" href="components/button.css">
+	<link rel="stylesheet" href="components/code-window.css">
+	<link rel="stylesheet" href="components/stat.css">
+	<link rel="stylesheet" href="components/scroll-hint.css">
+	<link rel="stylesheet" href="components/marquee.css">
+	<link rel="stylesheet" href="components/avatar.css">
+	<link rel="stylesheet" href="components/feature-card.css">
+	<link rel="stylesheet" href="components/chip.css">
+	<link rel="stylesheet" href="components/project-card.css">
+	<link rel="stylesheet" href="components/cv-block.css">
+	<link rel="stylesheet" href="components/info-list.css">
+	<link rel="stylesheet" href="components/skill-meter.css">
+	<link rel="stylesheet" href="components/rating.css">
+	<link rel="stylesheet" href="components/timeline.css">
+	<link rel="stylesheet" href="components/check-list.css">
+	<link rel="stylesheet" href="components/theme-card.css">
+	<link rel="stylesheet" href="components/field.css">
+	<link rel="stylesheet" href="components/divider.css">
+	<link rel="stylesheet" href="components/link-list.css">
+	<link rel="stylesheet" href="components/fab.css">
+	<link rel="stylesheet" href="components/toast.css">
+	<link rel="stylesheet" href="components/touch-note.css">
+
+	<!-- interactions -->
+	<link rel="stylesheet" href="interactions/appear.css">
+	<link rel="stylesheet" href="interactions/tilt.css">
+	<link rel="stylesheet" href="interactions/spotlight.css">
+	<link rel="stylesheet" href="interactions/magnetic.css">
+	<link rel="stylesheet" href="interactions/press.css">
+	<link rel="stylesheet" href="interactions/parallax.css">
+	<link rel="stylesheet" href="interactions/scroll-state.css">
+	<link rel="stylesheet" href="interactions/typewriter.css">
+	<link rel="stylesheet" href="interactions/split-text.css">
+	<link rel="stylesheet" href="interactions/i18n.css">
+	<link rel="stylesheet" href="interactions/theme-switch.css">
+	<link rel="stylesheet" href="interactions/cursor.css">
+	<link rel="stylesheet" href="interactions/filter.css">
+	<link rel="stylesheet" href="interactions/mailto-form.css">
+	<link rel="stylesheet" href="interactions/print.css">
+	<link rel="stylesheet" href="interactions/touch.css">
+
+	<!-- sections -->
+	<link rel="stylesheet" href="sections/site-header.css">
+	<link rel="stylesheet" href="sections/stage.css">
+	<link rel="stylesheet" href="sections/hero.css">
+	<link rel="stylesheet" href="sections/band.css">
+	<link rel="stylesheet" href="sections/section-shell.css">
+	<link rel="stylesheet" href="sections/split.css">
+	<link rel="stylesheet" href="sections/stack.css">
+	<link rel="stylesheet" href="sections/cluster.css">
+	<link rel="stylesheet" href="sections/auto-grid.css">
+	<link rel="stylesheet" href="sections/bento.css">
+	<link rel="stylesheet" href="sections/form-grid.css">
+	<link rel="stylesheet" href="sections/site-footer.css">
+
+	<!-- Tema, modo e idioma guardados antes de pintar (único script clásico) -->
+	<script src="interactions/theme-boot.js"></script>
+	<script type="module" src="main.js"></script>
+</head>
+<body data-cursor>
+	<!-- Íconos (trazo de 24 × 24; toman el color del texto) -->
+	<svg hidden xmlns="http://www.w3.org/2000/svg">
+		<symbol id="i-logo" viewBox="0 0 24 24"><path d="M15.5 17.5A7 7 0 1 1 12.4 4a5.4 5.4 0 0 0 3.1 13.5z"/></symbol>
+		<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+		<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+		<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.8a1.7 1.7 0 0 0-1.2 2.9A1.7 1.7 0 0 1 13.8 22z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol>
+		<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+		<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+		<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+		<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+		<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+		<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+		<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+		<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+		<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+		<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+		<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+		<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+		<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+		<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+		<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
+		<symbol id="i-graduation" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+		<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+		<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+		<symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+		<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+		<symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+		<symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+		<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+		<symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+		<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+		<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+		<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+		<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+		<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+		<symbol id="i-pointer" viewBox="0 0 24 24"><path d="M4 3l7 18 2.5-7.5L21 11z"/></symbol>
+		<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></symbol>
+	</svg>
+
+	<a class="skip-link" href="#contenido" data-i18n="nav.skip">Saltar al contenido</a>
+	<div class="scroll-progress" data-scroll-progress="page" aria-hidden="true"></div>
+
+	<!-- ================= Encabezado ================= -->
+	<header class="site-header" data-hide-on-scroll data-print-hide>
+		<nav class="navbar" data-scrollspy aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+			<a class="brand" href="#inicio" data-magnetic>
+				<span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-logo"/></svg></span>
+				pollo2000
+			</a>
+			<ul class="navbar__links">
+				<li><a class="navbar__link" href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+				<li><a class="navbar__link" href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+				<li><a class="navbar__link" href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+				<li><a class="navbar__link" href="#cv" data-i18n="nav.cv">CV</a></li>
+				<li><a class="navbar__link" href="#temas" data-i18n="nav.themes">Temas</a></li>
+				<li><a class="navbar__link" href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+			</ul>
+			<div class="navbar__tools">
+				<div class="segmented" role="group" aria-label="Idioma" data-i18n-attr="aria-label:tools.language" data-lang-switch style="--segmented-count: 2; --segmented-index: 0">
+					<span class="segmented__indicator" aria-hidden="true"></span>
+					<button class="segmented__option" type="button" data-lang-option="es" aria-pressed="true" aria-label="Español" lang="es">ES</button>
+					<button class="segmented__option" type="button" data-lang-option="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+				</div>
+				<button class="switch" type="button" role="switch" aria-checked="true" aria-label="Modo oscuro" data-i18n-attr="aria-label:tools.dark" data-mode-toggle>
+					<span class="switch__thumb">
+						<svg class="switch__icon switch__icon--off" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+						<svg class="switch__icon switch__icon--on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+					</span>
+				</button>
+				<button class="icon-button icon-button--spin" type="button" popovertarget="panel-temas" aria-label="Elegir tema de color" data-i18n-attr="aria-label:tools.theme" data-press>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg>
+				</button>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Selector de temas (popover nativo: abre y cierra sin JS) -->
+	<div class="popover" id="panel-temas" popover data-print-hide>
+		<div class="theme-picker">
+			<p class="theme-picker__title" data-i18n="tools.themeTitle">Elige un tema</p>
+			<div class="theme-picker__grid">
+				<button class="theme-picker__option" type="button" data-theme="tokio" data-theme-option="tokio" data-theme-follow="tokio" aria-pressed="true">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name">Tokio</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+				<button class="theme-picker__option" type="button" data-theme="cappuccino" data-theme-option="cappuccino" data-theme-follow="cappuccino" aria-pressed="false">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name">Cappuccino</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+				<button class="theme-picker__option" type="button" data-theme="matcha" data-theme-option="matcha" data-theme-follow="matcha" aria-pressed="false">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name">Matcha</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+				<button class="theme-picker__option" type="button" data-theme="sakura" data-theme-option="sakura" data-theme-follow="sakura" aria-pressed="false">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name">Sakura</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+				<button class="theme-picker__option" type="button" data-theme="oceano" data-theme-option="oceano" data-theme-follow="oceano" aria-pressed="false">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name" data-i18n="themes.oceano">Océano</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+				<button class="theme-picker__option" type="button" data-theme="sol" data-theme-option="sol" data-theme-follow="sol" aria-pressed="false">
+					<span class="theme-picker__swatches" aria-hidden="true"><span class="theme-picker__swatch"></span><span class="theme-picker__swatch theme-picker__swatch--secondary"></span><span class="theme-picker__swatch theme-picker__swatch--accent"></span></span>
+					<span class="theme-picker__name" data-i18n="themes.sol">Sol</span>
+					<svg class="theme-picker__check" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+				</button>
+			</div>
+			<p class="text text--small text--muted" data-i18n="tools.themeHint">Cada tema tiene su versión clara y oscura: cámbiala con el interruptor de la barra.</p>
+		</div>
+	</div>
+
+	<main id="contenido">
+		<!-- Solo en pantallas táctiles: tilt, spotlight, cursor y botones magnéticos siguen al mouse -->
+		<aside class="touch-note" data-touch-note hidden data-print-hide>
+			<svg class="touch-note__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pointer"/></svg>
+			<p class="touch-note__text" data-i18n="note.text">Algunas animaciones responden al mouse; ábrelo en computadora para verlas completas.</p>
+			<button class="icon-button touch-note__close" type="button" aria-label="Cerrar aviso" data-i18n-attr="aria-label:note.close" data-touch-note-close>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+			</button>
+		</aside>
+
+		<!-- ================= Hero ================= -->
+		<section class="stage" id="inicio" data-print-section>
+			<div class="stage__backdrop" aria-hidden="true">
+				<div class="aurora" data-parallax style="--parallax-speed: -0.25">
+					<span class="aurora__blob aurora__blob--1"></span>
+					<span class="aurora__blob aurora__blob--2"></span>
+					<span class="aurora__blob aurora__blob--3"></span>
+					<span class="aurora__grid"></span>
+				</div>
+			</div>
+
+			<div class="hero">
+				<div class="hero__content">
+					<p class="badge is-open" data-appear="intro">
+						<span class="badge__dot" aria-hidden="true"></span>
+						<span data-i18n="hero.badge">Disponible para proyectos freelance</span>
+					</p>
+					<p class="eyebrow" data-appear="intro" style="--appear-order: 1" data-i18n="hero.eyebrow">Hola, soy Roy Luna</p>
+					<h1 class="heading heading--display" data-appear="intro" style="--appear-order: 2">
+						<span data-i18n="hero.title">Hago sitios web</span>
+						<span class="heading__gradient" data-i18n="hero.titleAccent">para negocios locales</span>
+					</h1>
+					<p class="text text--lead" data-appear="intro" style="--appear-order: 3">
+						<span data-i18n="hero.rolePrefix">Me gusta construir</span>
+						<strong data-typewriter='["sitios para negocios locales", "sistemas de tokens", "herramientas en Python", "automatización en Linux"]' data-i18n-attr="data-typewriter:hero.roles" aria-hidden="true">sitios para negocios locales</strong>
+						<span class="visually-hidden" data-i18n="hero.rolesText">sitios para negocios locales, sistemas de tokens, herramientas en Python y automatización en Linux.</span>
+					</p>
+					<p class="text text--muted" data-appear="intro" style="--appear-order: 4" data-i18n="hero.intro">Estudiante de Ingeniería en Desarrollo de Software en Tecmilenio, Querétaro. Hago sitios web rápidos y a la medida para cafeterías, veterinarias y otros negocios locales.</p>
+					<div class="cluster" data-appear="intro" style="--appear-order: 5">
+						<a class="button button--lg button--shine" href="#proyectos" data-magnetic data-press>
+							<span data-i18n="hero.ctaProjects">Ver proyectos</span>
+							<svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+						</a>
+						<a class="button button--secondary button--lg" href="#cv" data-magnetic data-press data-i18n="hero.ctaCv">Ver mi CV</a>
+					</div>
+					<ul class="cluster" data-appear="intro" style="--appear-order: 6" aria-label="Redes" data-i18n-attr="aria-label:hero.social">
+						<li><a class="icon-button" href="https://github.com/pollo2000" aria-label="GitHub" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+						<li><a class="icon-button" href="https://www.linkedin.com/in/rodrigo-hern%C3%A1ndez-luna-645b62267" aria-label="LinkedIn" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+						<li><a class="icon-button" href="mailto:royhdzluna@gmail.com" aria-label="Correo" data-i18n-attr="aria-label:hero.mail" data-magnetic><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+					</ul>
+					<a class="scroll-hint" href="#sobre-mi" data-appear="intro" style="--appear-order: 7">
+						<span class="scroll-hint__mouse" aria-hidden="true"></span>
+						<span data-i18n="hero.scroll">Desliza</span>
+					</a>
+				</div>
+
+				<div class="hero__visual" data-appear="intro" style="--appear-order: 3">
+					<figure class="code-window" data-tilt="glare">
+						<div class="code-window__bar">
+							<span class="code-window__dot" aria-hidden="true"></span>
+							<span class="code-window__dot code-window__dot--2" aria-hidden="true"></span>
+							<span class="code-window__dot code-window__dot--3" aria-hidden="true"></span>
+							<figcaption class="code-window__title">portafolio.html</figcaption>
+						</div>
+<pre class="code-window__body"><code><span class="code-window__line" style="--line: 1"><span class="code-window__c">&lt;!-- todo sale de los tokens --&gt;</span></span><span class="code-window__line" style="--line: 2">&lt;<span class="code-window__k">article</span> <span class="code-window__p">class</span>=<span class="code-window__s">"project-card"</span></span><span class="code-window__line" style="--line: 3">	<span class="code-window__p">data-tilt</span>=<span class="code-window__s">"glare"</span></span><span class="code-window__line" style="--line: 4">	<span class="code-window__p">data-appear</span>=<span class="code-window__s">"zoom"</span>&gt;</span><span class="code-window__line" style="--line: 5"></span><span class="code-window__line" style="--line: 6"><span class="code-window__k">import</span> { <span class="code-window__f">init</span> } <span class="code-window__k">from</span> <span class="code-window__s">'./tilt.js'</span></span><span class="code-window__line" style="--line: 7"><span class="code-window__f">init</span>() <span class="code-window__c">// → destroy()</span></span><span class="code-window__line" style="--line: 8"><span class="code-window__n">dependencias</span>: <span class="code-window__n">0</span> <span class="code-window__caret" aria-hidden="true"></span></span></code></pre>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= Banda de tecnologías ================= -->
+		<div class="band" data-print-hide>
+			<div class="marquee marquee--plain">
+				<ul class="marquee__group">
+					<li class="marquee__item">HTML</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">CSS</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">JavaScript</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Python</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Bash</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">SQL</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Rust</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Arch Linux</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Git</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Neovim</li>
+					<li class="marquee__separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+				</ul>
+				<ul class="marquee__group" aria-hidden="true">
+					<li class="marquee__item">HTML</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">CSS</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">JavaScript</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Python</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Bash</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">SQL</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Rust</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Arch Linux</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Git</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+					<li class="marquee__item">Neovim</li>
+					<li class="marquee__separator"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-star"/></svg></li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- ================= Sobre mí ================= -->
+		<section class="section-shell" id="sobre-mi" data-print-section>
+			<div class="section-shell__inner">
+				<div class="split">
+					<div class="stack" data-appear="zoom">
+						<div class="avatar" role="img" aria-label="Monograma de Roy Luna" data-i18n-attr="aria-label:about.avatar">
+							<span class="avatar__orbit" aria-hidden="true"></span>
+							<span class="avatar__inner"><span class="avatar__monogram" aria-hidden="true">RL</span></span>
+						</div>
+					</div>
+					<div class="stack stack--lg">
+						<header class="section-shell__header">
+							<p class="eyebrow" data-appear data-i18n="about.eyebrow">01 · Sobre mí</p>
+							<h2 class="heading" data-split data-i18n="about.title">La mejor solución, no la primera que funciona</h2>
+						</header>
+						<p class="text text--lead" data-appear data-i18n="about.lead">Estudio Ingeniería en Desarrollo de Software en Tecmilenio y hago sitios web para negocios locales.</p>
+						<p class="text text--muted" data-appear data-i18n="about.body">Soy curioso: me encanta aprender de todo, sobre todo física, y siempre busco la mejor solución, no solo la primera que funciona. Aprendo rápido, propongo ideas nuevas y cuestiono la forma de siempre de hacer las cosas. Así ganamos la mejor propuesta en el Tecmi Challenge y el primer lugar estatal en el Innovation Meet Up.</p>
+						<ul class="auto-grid" style="--auto-grid-min: 12rem">
+							<li data-appear style="--appear-order: 0">
+								<div class="stat stat--text">
+									<p class="stat__value" data-i18n="about.award1Value">1er lugar estatal</p>
+									<p class="stat__label" data-i18n="about.award1Label">Innovation Meet Up 2026</p>
+								</div>
+							</li>
+							<li data-appear style="--appear-order: 1">
+								<div class="stat stat--text">
+									<p class="stat__value" data-i18n="about.award2Value">Mejor propuesta</p>
+									<p class="stat__label" data-i18n="about.award2Label">Tecmi Challenge</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= Habilidades ================= -->
+		<section class="section-shell section-shell--flush-top" id="habilidades" data-print-section>
+			<div class="section-shell__inner">
+				<header class="section-shell__header section-shell__header--center">
+					<p class="eyebrow" data-appear data-i18n="skills.eyebrow">02 · Habilidades</p>
+					<h2 class="heading" data-split data-i18n="skills.title">Lo que llevo a cada proyecto</h2>
+					<p class="text text--muted" data-appear data-i18n="skills.lead">Lo que sé hacer y con qué lo hago.</p>
+				</header>
+				<ul class="bento">
+					<li class="bento__item bento__item--wide" data-appear="flip" style="--appear-order: 0">
+						<article class="feature-card" data-spotlight data-tilt style="--tilt-max-rotation: 4deg; --feature-card-accent: var(--accent-1); --feature-card-on-accent: var(--color-on-primary)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-globe"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.sitesTitle">Sitios para negocios locales</h3>
+							<p class="feature-card__text" data-i18n="skills.sitesText">Sitios estáticos, rápidos y responsivos para cafeterías, veterinarias y otros negocios, hechos con HTML, CSS y JavaScript puros.</p>
+						</article>
+					</li>
+					<li class="bento__item bento__item--tall" data-appear="flip" style="--appear-order: 1">
+						<article class="feature-card" data-spotlight data-tilt style="--feature-card-accent: var(--accent-2)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.tokensTitle">Sistemas de tokens</h3>
+							<p class="feature-card__text" data-i18n="skills.tokensText">Hice moons-web-kit, un framework sin valores fijos: todo vive en un archivo de tokens, así que cada componente se adapta a cualquier sitio. Este portafolio está hecho con él.</p>
+						</article>
+					</li>
+					<li class="bento__item" data-appear="flip" style="--appear-order: 2">
+						<article class="feature-card" data-spotlight data-tilt style="--feature-card-accent: var(--accent-6)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-code"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.pythonTitle">Python</h3>
+							<p class="feature-card__text" data-i18n="skills.pythonText">Mi lenguaje más fuerte: scripts, validadores como check.py y automatización.</p>
+						</article>
+					</li>
+					<li class="bento__item" data-appear="flip" style="--appear-order: 3">
+						<article class="feature-card" data-spotlight data-tilt style="--feature-card-accent: var(--accent-5)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-terminal"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.linuxTitle">Linux a fondo</h3>
+							<p class="feature-card__text" data-i18n="skills.linuxText">Trabajo en Arch Linux con Hyprland, Neovim, Git y Bash.</p>
+						</article>
+					</li>
+					<li class="bento__item" data-appear="flip" style="--appear-order: 4">
+						<article class="feature-card" data-spotlight data-tilt style="--feature-card-accent: var(--accent-4)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-database"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.dataTitle">Datos</h3>
+							<p class="feature-card__text" data-i18n="skills.dataText">SQL y análisis de datos. Bases de Datos y Ciencia de Datos, ambas con calificación sobresaliente en Tecmilenio.</p>
+						</article>
+					</li>
+					<li class="bento__item bento__item--wide" data-appear="flip" style="--appear-order: 5">
+						<article class="feature-card" data-spotlight data-tilt style="--tilt-max-rotation: 4deg; --feature-card-accent: var(--accent-3)">
+							<span class="feature-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-award"/></svg></span>
+							<h3 class="feature-card__title" data-i18n="skills.ideasTitle">Ideas que ganan</h3>
+							<p class="feature-card__text" data-i18n="skills.ideasText">Propongo ideas nuevas y cuestiono la forma de siempre: mejor propuesta en el Tecmi Challenge y primer lugar estatal en el Innovation Meet Up 2026 con una propuesta de mejora para Kia.</p>
+						</article>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ================= Proyectos ================= -->
+		<section class="section-shell section-shell--flush-top" id="proyectos" data-print-section>
+			<div class="section-shell__inner">
+				<header class="section-shell__header">
+					<p class="eyebrow" data-appear data-i18n="projects.eyebrow">03 · Proyectos</p>
+					<h2 class="heading" data-split data-i18n="projects.title">Proyectos</h2>
+					<p class="text text--muted" data-appear data-i18n="projects.lead">Filtra por tipo de proyecto.</p>
+				</header>
+
+				<div class="stack stack--lg stack--stretch" data-filter-group>
+					<div class="cluster" role="group" aria-label="Filtrar proyectos" data-i18n-attr="aria-label:projects.filterLabel" data-appear>
+						<button class="chip" type="button" data-filter="*" aria-pressed="true" data-press data-i18n="projects.all">Todos</button>
+						<button class="chip" type="button" data-filter="web" aria-pressed="false" data-press data-i18n="projects.web">Sitios web</button>
+						<button class="chip" type="button" data-filter="herramientas" aria-pressed="false" data-press data-i18n="projects.tools">Herramientas</button>
+						<button class="chip" type="button" data-filter="desarrollo" aria-pressed="false" data-press data-i18n="projects.dev">En desarrollo</button>
+					</div>
+					<p class="text text--small text--muted" aria-live="polite" data-filter-status="Mostrando {n} proyectos" data-i18n-attr="data-filter-status:projects.status">Mostrando 8 proyectos</p>
+
+					<ul class="auto-grid" style="--auto-grid-min: 18rem">
+						<li data-filter-tags="herramientas">
+							<div data-appear="zoom" style="--appear-order: 0">
+								<article class="project-card" style="--project-card-accent: var(--accent-1)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+<figure class="code-window"><pre class="code-window__body"><code><span class="code-window__line" style="--line: 1"><span class="code-window__c">/* todo sale de los tokens */</span></span><span class="code-window__line" style="--line: 2"><span class="code-window__k">@layer</span> components {</span><span class="code-window__line" style="--line: 3">	.<span class="code-window__f">card</span> {</span><span class="code-window__line" style="--line: 4">		<span class="code-window__p">padding</span>: <span class="code-window__n">var</span>(<span class="code-window__s">--space-md</span>);</span><span class="code-window__line" style="--line: 5">	}</span><span class="code-window__line" style="--line: 6">}</span></code></pre></figure>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag" data-i18n="projects.tagPrivate">Privado</li>
+										<li class="chip chip--tag">HTML</li>
+										<li class="chip chip--tag">CSS</li>
+										<li class="chip chip--tag">JavaScript</li>
+										<li class="chip chip--tag">Python</li>
+										</ul>
+										<h3 class="project-card__title">moons-web-kit</h3>
+										<p class="project-card__text" data-i18n="projects.kitText">Mi framework personal para hacer sitios web, totalmente tokenizado. No hay valores fijos en el código: todo vive en un solo archivo de tokens, así que cada componente se adapta a cualquier sitio. Sirve para hacer páginas rápidas, únicas y responsivas.</p>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="herramientas">
+							<div data-appear="zoom" style="--appear-order: 1">
+								<article class="project-card" style="--project-card-accent: var(--accent-5)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+<figure class="code-window"><pre class="code-window__body"><code><span class="code-window__line" style="--line: 1"><span class="code-window__c">$</span> python scripts/check.py</span><span class="code-window__line" style="--line: 2"><span class="code-window__s">✓ Sin errores</span></span><span class="code-window__line" style="--line: 3"><span class="code-window__c">(131 archivos revisados)</span> <span class="code-window__caret"></span></span></code></pre></figure>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag">Python</li>
+										<li class="chip chip--tag">moons-web-kit</li>
+										</ul>
+										<h3 class="project-card__title">check.py</h3>
+										<p class="project-card__text" data-i18n="projects.checkText">Parte de moons-web-kit: revisa que el código respete el sistema de tokens.</p>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="herramientas">
+							<div data-appear="zoom" style="--appear-order: 2">
+								<article class="project-card" style="--project-card-accent: var(--accent-2)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+										<span class="theme-picker__swatches" style="--swatch-size: 3.5rem; --swatch-overlap: -1rem">
+											<span class="theme-picker__swatch" data-theme="tokio" data-theme-follow="tokio"></span>
+											<span class="theme-picker__swatch" data-theme="cappuccino" data-theme-follow="cappuccino"></span>
+											<span class="theme-picker__swatch" data-theme="matcha" data-theme-follow="matcha"></span>
+											<span class="theme-picker__swatch" data-theme="sakura" data-theme-follow="sakura"></span>
+											<span class="theme-picker__swatch" data-theme="oceano" data-theme-follow="oceano"></span>
+											<span class="theme-picker__swatch" data-theme="sol" data-theme-follow="sol"></span>
+										</span>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag">moons-web-kit</li>
+										<li class="chip chip--tag">CSS</li>
+										</ul>
+										<h3 class="project-card__title" data-i18n="projects.themesTitle">Doce paletas</h3>
+										<p class="project-card__text" data-i18n="projects.themesText">Los temas de tokens del framework: seis familias de color, cada una en modo claro y oscuro.</p>
+									</div>
+									<div class="project-card__links">
+										<a class="button button--sm" href="#temas" data-press><span data-i18n="projects.try">Probarlas</span><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="web">
+							<div data-appear="zoom" style="--appear-order: 3">
+								<article class="project-card" style="--project-card-accent: var(--accent-3)">
+									<div class="project-card__media">
+										<img class="project-card__img" src="images/barista.webp" alt="Ilustración de una barista preparando café" data-i18n-attr="alt:projects.luzianoAlt" width="272" height="286" loading="lazy">
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag">HTML</li>
+										<li class="chip chip--tag">CSS</li>
+										</ul>
+										<h3 class="project-card__title">Luziano Café</h3>
+										<p class="project-card__text" data-i18n="projects.luzianoText">Sitio estático informativo para una cafetería. Todavía no se publica: el enlace es la vista previa.</p>
+									</div>
+									<div class="project-card__links">
+										<a class="button button--sm" href="https://dreamy-gnome-c4ec61.netlify.app/" data-press><span data-i18n="projects.preview">Vista previa</span><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="web">
+							<div data-appear="zoom" style="--appear-order: 4">
+								<article class="project-card" style="--project-card-accent: var(--accent-6)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+										<div class="avatar" style="--avatar-size: 7.5rem">
+											<span class="avatar__inner"><span class="avatar__monogram">NM</span></span>
+										</div>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag">HTML</li>
+										<li class="chip chip--tag">CSS</li>
+										<li class="chip chip--tag" data-i18n="projects.tagTokens">Tokens</li>
+										<li class="chip chip--tag" data-i18n="projects.tagService">Servicio social</li>
+										</ul>
+										<h3 class="project-card__title" data-i18n="projects.nuevoTitle">Tienda Nuevo Mundo IAP</h3>
+										<p class="project-card__text" data-i18n="projects.nuevoText">Tienda en línea modular basada en tokens, hecha siguiendo el manual de marca de la institución. Todavía no se publica: el enlace es la vista previa.</p>
+									</div>
+									<div class="project-card__links">
+										<a class="button button--sm" href="https://elegant-naiad-8d069f.netlify.app/" data-press><span data-i18n="projects.preview">Vista previa</span><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="web desarrollo">
+							<div data-appear="zoom" style="--appear-order: 5">
+								<article class="project-card" style="--project-card-accent: var(--accent-4)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+<figure class="code-window"><pre class="code-window__body"><code><span class="code-window__line" style="--line: 1">&lt;<span class="code-window__k">section</span> <span class="code-window__p">class</span>=<span class="code-window__s">"servicios"</span>&gt;</span><span class="code-window__line" style="--line: 2">	<span class="code-window__c">&lt;!-- en desarrollo --&gt;</span> <span class="code-window__caret"></span></span></code></pre></figure>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag" data-i18n="projects.tagDev">En desarrollo</li>
+										<li class="chip chip--tag">HTML</li>
+										<li class="chip chip--tag">CSS</li>
+										</ul>
+										<h3 class="project-card__title" data-i18n="projects.groomingTitle">Estética canina</h3>
+										<p class="project-card__text" data-i18n="projects.groomingText">Sitio para un negocio de estética canina.</p>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="herramientas desarrollo">
+							<div data-appear="zoom" style="--appear-order: 6">
+								<article class="project-card" style="--project-card-accent: var(--accent-1)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+<figure class="code-window"><pre class="code-window__body"><code><span class="code-window__line" style="--line: 1"><span class="code-window__c"># teclado y mouse virtuales</span></span><span class="code-window__line" style="--line: 2"><span class="code-window__n">uinput</span> → <span class="code-window__f">kernel</span></span><span class="code-window__line" style="--line: 3"><span class="code-window__c"># clics, arrastres, scroll</span></span><span class="code-window__line" style="--line: 4"><span class="code-window__s">DeepSeek API</span> <span class="code-window__caret"></span></span></code></pre></figure>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag" data-i18n="projects.tagDev">En desarrollo</li>
+										<li class="chip chip--tag">Linux</li>
+										<li class="chip chip--tag">uinput</li>
+										<li class="chip chip--tag">DeepSeek API</li>
+										</ul>
+										<h3 class="project-card__title" data-i18n="projects.agentTitle">Agente de computer-use</h3>
+										<p class="project-card__text" data-i18n="projects.agentText">Agente que controla la computadora en Linux usando la API de DeepSeek. Genera teclado y mouse virtuales a nivel kernel (uinput) y tiene una capa de movimiento que lee la posición del cursor para hacer movimientos, clics, arrastres y scroll realistas.</p>
+									</div>
+								</article>
+							</div>
+						</li>
+						<li data-filter-tags="web">
+							<div data-appear="zoom" style="--appear-order: 7">
+								<article class="project-card" style="--project-card-accent: var(--accent-2)">
+									<div class="project-card__media project-card__media--center" aria-hidden="true">
+										<div class="avatar" style="--avatar-size: 7.5rem">
+											<span class="avatar__inner"><span class="avatar__monogram">RL</span></span>
+										</div>
+									</div>
+									<div class="project-card__body">
+										<ul class="project-card__meta">
+										<li class="chip chip--tag">HTML</li>
+										<li class="chip chip--tag">CSS</li>
+										<li class="chip chip--tag">JavaScript</li>
+										</ul>
+										<h3 class="project-card__title" data-i18n="projects.portfolioTitle">Este portafolio</h3>
+										<p class="project-card__text" data-i18n="projects.portfolioText">Hecho con moons-web-kit: dos idiomas, doce temas y un CV que se puede imprimir.</p>
+									</div>
+									<div class="project-card__links">
+										<a class="button button--sm" href="https://github.com/pollo2000/cv" data-press><span data-i18n="projects.code">Código</span><svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-external"/></svg></a>
+									</div>
+								</article>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================= CV ================= -->
+		<section class="section-shell section-shell--flush-top" id="cv" data-print-section>
+			<div class="section-shell__inner">
+				<header class="section-shell__header">
+					<p class="eyebrow" data-appear data-i18n="cv.eyebrow">04 · Currículum</p>
+					<h2 class="heading" data-split data-i18n="cv.title">Mi CV</h2>
+					<p class="text text--muted" data-appear data-i18n="cv.lead">Todo lo importante de un vistazo. Puedes imprimirlo o guardarlo como PDF: sale en un tema claro y sin la decoración del sitio.</p>
+					<div class="cluster" data-appear data-print-hide>
+						<button class="button button--shine" type="button" data-print="#cv" data-magnetic data-press>
+							<svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-printer"/></svg>
+							<span data-i18n="cv.print">Imprimir / guardar PDF</span>
+						</button>
+						<a class="button button--secondary" href="#contacto" data-magnetic data-press data-i18n="cv.hire">Contrátame</a>
+					</div>
+				</header>
+
+				<ul class="bento" style="--bento-row: auto; --bento-col-min: 17rem">
+					<!-- Perfil -->
+					<li class="bento__item bento__item--wide" data-appear style="--appear-order: 0">
+						<article class="cv-block cv-block--feature">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.profile">Perfil</h3>
+							</header>
+							<div class="cv-block__body">
+								<p class="heading heading--h3">Roy Luna</p>
+								<p class="text text--muted" data-i18n="cv.role">Estudiante de Ingeniería en Desarrollo de Software · Desarrollador web freelance</p>
+								<p class="text" data-i18n="cv.summary">Estudio en Tecmilenio y hago sitios web para negocios locales. Construí moons-web-kit, un framework de componentes basado en tokens, y me interesan la física, el análisis de datos y Linux a fondo.</p>
+								<dl class="info-list">
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cv.location">Ubicación</span></dt>
+										<dd class="info-list__value" data-i18n="cv.locationValue">Querétaro, México</dd>
+									</div>
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cv.email">Correo</span></dt>
+										<dd class="info-list__value"><a href="mailto:royhdzluna@gmail.com">royhdzluna@gmail.com</a></dd>
+									</div>
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></dt>
+										<dd class="info-list__value"><a href="https://github.com/pollo2000">github.com/pollo2000</a></dd>
+									</div>
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="cv.web">Sitio</span></dt>
+										<dd class="info-list__value"><a href="https://pollo2000.github.io/cv/">pollo2000.github.io/cv</a></dd>
+									</div>
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></dt>
+										<dd class="info-list__value"><a href="https://www.linkedin.com/in/rodrigo-hern%C3%A1ndez-luna-645b62267">rodrigo-hernández-luna</a></dd>
+									</div>
+									<div class="info-list__row">
+										<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="cv.availability">Disponibilidad</span></dt>
+										<dd class="info-list__value" data-i18n="cv.availabilityValue">Freelance · sitios para negocios locales</dd>
+									</div>
+								</dl>
+							</div>
+						</article>
+					</li>
+
+					<!-- Idiomas -->
+					<li class="bento__item" data-appear style="--appear-order: 1">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-languages"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.languages">Idiomas</h3>
+							</header>
+							<div class="cv-block__body">
+								<div class="skill-meter" data-appear role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-labelledby="idioma-es" aria-valuetext="Nativo" data-i18n-attr="aria-valuetext:cv.native" style="--meter-value: 1">
+									<div class="skill-meter__header"><span id="idioma-es" data-i18n="cv.spanish">Español</span><span class="skill-meter__value" data-i18n="cv.native">Nativo</span></div>
+									<div class="skill-meter__track"><div class="skill-meter__fill"></div></div>
+								</div>
+								<div class="skill-meter" data-appear role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-labelledby="idioma-en" aria-valuetext="Intermedio alto" data-i18n-attr="aria-valuetext:cv.upperIntermediate" style="--meter-value: 0.7">
+									<div class="skill-meter__header"><span id="idioma-en" data-i18n="cv.english">Inglés</span><span class="skill-meter__value" data-i18n="cv.upperIntermediate">Intermedio alto</span></div>
+									<div class="skill-meter__track"><div class="skill-meter__fill"></div></div>
+								</div>
+								<div class="skill-meter" data-appear role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" aria-labelledby="idioma-de" aria-valuetext="Aprendiendo" data-i18n-attr="aria-valuetext:cv.learning" style="--meter-value: 0.15">
+									<div class="skill-meter__header"><span id="idioma-de" data-i18n="cv.german">Alemán</span><span class="skill-meter__value" data-i18n="cv.learning">Aprendiendo</span></div>
+									<div class="skill-meter__track"><div class="skill-meter__fill"></div></div>
+								</div>
+							</div>
+						</article>
+					</li>
+
+					<!-- Lenguajes de programación -->
+					<li class="bento__item" data-appear style="--appear-order: 2">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-code"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.programming">Lenguajes de programación</h3>
+							</header>
+							<div class="cv-block__body">
+								<div class="rating" data-appear><span class="rating__label">Python</span><span class="rating__dots" role="img" aria-label="Nivel 5 de 5" data-i18n-attr="aria-label:cv.level5"><span class="rating__dot is-on" style="--dot: 0"></span><span class="rating__dot is-on" style="--dot: 1"></span><span class="rating__dot is-on" style="--dot: 2"></span><span class="rating__dot is-on" style="--dot: 3"></span><span class="rating__dot is-on" style="--dot: 4"></span></span></div>
+								<div class="rating" data-appear><span class="rating__label">HTML / CSS / JS</span><span class="rating__dots" role="img" aria-label="Nivel 4 de 5" data-i18n-attr="aria-label:cv.level4"><span class="rating__dot is-on" style="--dot: 0"></span><span class="rating__dot is-on" style="--dot: 1"></span><span class="rating__dot is-on" style="--dot: 2"></span><span class="rating__dot is-on" style="--dot: 3"></span><span class="rating__dot"></span></span></div>
+								<div class="rating" data-appear><span class="rating__label">Bash</span><span class="rating__dots" role="img" aria-label="Nivel 4 de 5" data-i18n-attr="aria-label:cv.level4"><span class="rating__dot is-on" style="--dot: 0"></span><span class="rating__dot is-on" style="--dot: 1"></span><span class="rating__dot is-on" style="--dot: 2"></span><span class="rating__dot is-on" style="--dot: 3"></span><span class="rating__dot"></span></span></div>
+								<div class="rating" data-appear><span class="rating__label">SQL</span><span class="rating__dots" role="img" aria-label="Nivel 4 de 5" data-i18n-attr="aria-label:cv.level4"><span class="rating__dot is-on" style="--dot: 0"></span><span class="rating__dot is-on" style="--dot: 1"></span><span class="rating__dot is-on" style="--dot: 2"></span><span class="rating__dot is-on" style="--dot: 3"></span><span class="rating__dot"></span></span></div>
+								<div class="rating" data-appear><span class="rating__label">Rust</span><span class="rating__dots" role="img" aria-label="Nivel 3 de 5" data-i18n-attr="aria-label:cv.level3"><span class="rating__dot is-on" style="--dot: 0"></span><span class="rating__dot is-on" style="--dot: 1"></span><span class="rating__dot is-on" style="--dot: 2"></span><span class="rating__dot"></span><span class="rating__dot"></span></span></div>
+							</div>
+						</article>
+					</li>
+
+					<!-- Experiencia y logros -->
+					<li class="bento__item bento__item--wide" data-appear style="--appear-order: 3">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-briefcase"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.experience">Experiencia y logros</h3>
+							</header>
+							<ol class="timeline" data-scroll-progress>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<h4 class="timeline__title" data-i18n="cv.exp1Title">Tecmi Challenge · Mejor propuesta</h4>
+										<p class="timeline__text" data-i18n="cv.exp1Text">Propuesta para automatizar y hacer más eficiente el flujo de trabajo de una empresa.</p>
+									</div>
+								</li>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<p class="timeline__date">2026</p>
+										<h4 class="timeline__title" data-i18n="cv.exp2Title">Innovation Meet Up · 1er lugar estatal</h4>
+										<p class="timeline__place">Tecmilenio</p>
+										<p class="timeline__text" data-i18n="cv.exp2Text">Propuesta de mejora para Kia.</p>
+									</div>
+								</li>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<p class="timeline__date" data-i18n="cv.exp3Date">Ago 2026 — hoy</p>
+										<h4 class="timeline__title" data-i18n="cv.exp3Title">Servicio social</h4>
+										<p class="timeline__place">Nuevo Mundo I.A.P.</p>
+										<p class="timeline__text" data-i18n="cv.exp3Text">Propuesta y desarrollo de la tienda en línea de la institución.</p>
+									</div>
+								</li>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<h4 class="timeline__title" data-i18n="cv.exp4Title">Mesa directiva estudiantil de ingenierías</h4>
+									</div>
+								</li>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<h4 class="timeline__title">Motor Challenge</h4>
+										<p class="timeline__text" data-i18n="cv.exp5Text">Recaudación de fondos y diseño.</p>
+									</div>
+								</li>
+							</ol>
+						</article>
+					</li>
+
+					<!-- Educación -->
+					<li class="bento__item" data-appear style="--appear-order: 4">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-graduation"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.education">Educación</h3>
+							</header>
+							<ol class="timeline" data-scroll-progress>
+								<li class="timeline__item">
+									<div class="timeline__card">
+										<p class="timeline__date" data-i18n="cv.edu1Date">Ago 2024 — ago 2028 · en curso</p>
+										<h4 class="timeline__title" data-i18n="cv.edu1Title">Ingeniería en Desarrollo de Software</h4>
+										<p class="timeline__place" data-i18n="cv.edu1Place">Universidad Tecmilenio · campus Querétaro</p>
+									</div>
+								</li>
+							</ol>
+						</article>
+					</li>
+
+					<!-- Herramientas -->
+					<li class="bento__item" data-appear style="--appear-order: 5">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.tools">Herramientas</h3>
+							</header>
+							<ul class="cluster">
+								<li class="chip chip--tag">Arch Linux</li>
+								<li class="chip chip--tag">Neovim</li>
+								<li class="chip chip--tag">Git</li>
+								<li class="chip chip--tag">Bash</li>
+								<li class="chip chip--tag">Hyprland</li>
+							</ul>
+						</article>
+					</li>
+
+					<!-- Certificaciones -->
+					<li class="bento__item bento__item--wide" data-appear style="--appear-order: 6">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-award"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.certs">Certificaciones</h3>
+							</header>
+							<ul class="check-list">
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>AWS Academy Graduate – Cloud Operations</strong><span class="check-list__meta">AWS · 2026</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>AWS Academy Graduate – Cloud Foundations</strong><span class="check-list__meta">AWS · 2024</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Introduction to Cybersecurity</strong><span class="check-list__meta">Cisco · 2026</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Networking Basics</strong><span class="check-list__meta">Cisco · 2026</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Introduction to Data Science</strong><span class="check-list__meta">Cisco · 2025</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Python Essentials 1</strong><span class="check-list__meta">Cisco · 2024</span></div></li>
+								<li class="check-list__item"><svg class="check-list__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Web Development Fundamentals</strong><span class="check-list__meta">IBM SkillsBuild · 2026</span></div></li>
+							</ul>
+							<div class="cv-block__body">
+								<p class="text text--small text--muted" data-i18n="cv.tecmilenio">Tecmilenio</p>
+								<ul class="cluster">
+									<li class="chip chip--tag" data-i18n="cv.tm1">Desarrollo Full Stack</li>
+									<li class="chip chip--tag" data-i18n="cv.tm2">Ingeniería de Software</li>
+									<li class="chip chip--tag" data-i18n="cv.tm3">Fundamentos de DevOps</li>
+									<li class="chip chip--tag" data-i18n="cv.tm4">Desarrollo de aplicaciones móviles</li>
+									<li class="chip chip--tag" data-i18n="cv.tm5">Ciencia de Datos (sobresaliente)</li>
+									<li class="chip chip--tag" data-i18n="cv.tm6">Bases de Datos (sobresaliente)</li>
+									<li class="chip chip--tag" data-i18n="cv.tm7">Inglés Intermedio Alto (sobresaliente)</li>
+								</ul>
+								<p class="text text--small"><a class="text__link" href="https://www.credly.com/users/rodrigo-hernandes-luna" data-i18n="cv.credly">Ver las 23 insignias en Credly</a></p>
+							</div>
+						</article>
+					</li>
+
+					<!-- Habilidades e intereses -->
+					<li class="bento__item bento__item--wide" data-appear style="--appear-order: 7">
+						<article class="cv-block">
+							<header class="cv-block__header">
+								<span class="cv-block__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>
+								<h3 class="cv-block__title" data-i18n="cv.soft">Habilidades e intereses</h3>
+							</header>
+							<ul class="cluster">
+								<li class="chip chip--tag" data-i18n="cv.soft1">Generar ideas</li>
+								<li class="chip chip--tag" data-i18n="cv.soft2">Aprender rápido</li>
+								<li class="chip chip--tag" data-i18n="cv.soft3">Pensamiento independiente</li>
+								<li class="chip chip--tag" data-i18n="cv.soft4">Comunicación</li>
+								<li class="chip chip--tag" data-i18n="cv.hobby1">Física y astrofísica</li>
+								<li class="chip chip--tag" data-i18n="cv.hobby2">Análisis de datos</li>
+								<li class="chip chip--tag" data-i18n="cv.hobby3">Linux a fondo</li>
+								<li class="chip chip--tag" data-i18n="cv.hobby4">Aprender de todo</li>
+							</ul>
+						</article>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ================= Temas ================= -->
+		<section class="section-shell section-shell--flush-top" id="temas" data-print-section data-print-hide>
+			<div class="section-shell__inner">
+				<header class="section-shell__header section-shell__header--center">
+					<p class="eyebrow" data-appear data-i18n="themes.eyebrow">05 · Temas</p>
+					<h2 class="heading" data-split data-i18n="themes.title">Tu página se puede ver como tú quieres que se vea</h2>
+					<p class="text text--muted" data-appear data-i18n="themes.lead">Elige una paleta y cambia entre modo claro y oscuro con el interruptor de la barra. Cada tema también cambia la forma de botones, tarjetas y campos: cada tarjeta ya te muestra cómo se ve el suyo.</p>
+				</header>
+
+				<ul class="auto-grid" style="--auto-grid-min: 16rem">
+					<li data-appear="zoom" style="--appear-order: 0">
+						<article class="theme-card" data-theme="tokio" data-theme-follow="tokio" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name">Tokio</h3><span class="theme-card__mode" data-i18n="themes.tokioMood">neón</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.tokioText">Noche violeta con rosa eléctrico; de día, lavanda. Esquinas rectas, como una terminal.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="tokio" aria-pressed="true" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+					<li data-appear="zoom" style="--appear-order: 1">
+						<article class="theme-card" data-theme="cappuccino" data-theme-follow="cappuccino" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name">Cappuccino</h3><span class="theme-card__mode" data-i18n="themes.cappuccinoMood">cálido</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.cappuccinoText">Crema de día y espresso de noche, con títulos en Fraunces. Esquinas suaves y botones en píldora.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="cappuccino" aria-pressed="false" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+					<li data-appear="zoom" style="--appear-order: 2">
+						<article class="theme-card" data-theme="matcha" data-theme-follow="matcha" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name">Matcha</h3><span class="theme-card__mode" data-i18n="themes.matchaMood">sereno</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.matchaText">Salvia suave de día y bosque profundo de noche. Formas muy redondas y orgánicas.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="matcha" aria-pressed="false" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+					<li data-appear="zoom" style="--appear-order: 3">
+						<article class="theme-card" data-theme="sakura" data-theme-follow="sakura" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name">Sakura</h3><span class="theme-card__mode" data-i18n="themes.sakuraMood">dulce</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.sakuraText">Flor de cerezo de día y ciruela de noche. Todo redondo, como burbujas.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="sakura" aria-pressed="false" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+					<li data-appear="zoom" style="--appear-order: 4">
+						<article class="theme-card" data-theme="oceano" data-theme-follow="oceano" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name" data-i18n="themes.oceano">Océano</h3><span class="theme-card__mode" data-i18n="themes.oceanoMood">profundo</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.oceanoText">Cielo despejado de día y abismo marino de noche. Esquinas medianas y botones rectangulares.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="oceano" aria-pressed="false" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+					<li data-appear="zoom" style="--appear-order: 5">
+						<article class="theme-card" data-theme="sol" data-theme-follow="sol" data-tilt>
+							<div class="theme-card__header"><h3 class="theme-card__name" data-i18n="themes.sol">Sol</h3><span class="theme-card__mode" data-i18n="themes.solMood">atardecer</span></div>
+							<div class="theme-card__palette" aria-hidden="true"><span class="theme-card__color" style="--theme-card-color: var(--color-bg)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-surface-raised)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-primary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-secondary)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-success)"></span><span class="theme-card__color" style="--theme-card-color: var(--color-info)"></span></div>
+							<p class="theme-card__text" data-i18n="themes.solText">Arena y terracota de día, brasas de noche. Esquinas mínimas, casi rectas.</p>
+							<div class="cluster"><button class="button button--sm" type="button" data-theme-option="sol" aria-pressed="false" data-press data-i18n="themes.use">Usar este tema</button></div>
+						</article>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ================= Contacto ================= -->
+		<section class="section-shell section-shell--flush-top" id="contacto" data-print-section data-print-hide>
+			<div class="section-shell__inner">
+				<div class="split">
+					<div class="stack stack--lg">
+						<header class="section-shell__header">
+							<p class="eyebrow" data-appear data-i18n="contact.eyebrow">06 · Contacto</p>
+							<h2 class="heading" data-split data-i18n="contact.title">¿Construimos algo juntos?</h2>
+							<p class="text text--muted" data-appear data-i18n="contact.lead">Cuéntame de tu proyecto o de tu negocio y te respondo por correo.</p>
+						</header>
+						<dl class="info-list" data-appear>
+							<div class="info-list__row">
+								<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="cv.email">Correo</span></dt>
+								<dd class="info-list__value">
+									<button class="button button--ghost button--sm" type="button" data-copy="royhdzluna@gmail.com" data-copy-message="Correo copiado al portapapeles" data-copy-error="No se pudo copiar: royhdzluna@gmail.com" data-i18n-attr="data-copy-message:contact.copied; data-copy-error:contact.copyError" data-press>
+										royhdzluna@gmail.com
+										<svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>
+									</button>
+								</dd>
+							</div>
+							<div class="info-list__row">
+								<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="cv.location">Ubicación</span></dt>
+								<dd class="info-list__value" data-i18n="cv.locationValue">Querétaro, México</dd>
+							</div>
+							<div class="info-list__row">
+								<dt class="info-list__term"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="contact.hours">Horario</span></dt>
+								<dd class="info-list__value" data-i18n="contact.hoursValue">12:30 a 20:30 · hora del centro de México (UTC-6)</dd>
+							</div>
+						</dl>
+					</div>
+
+					<form class="form-grid" data-mailto="royhdzluna@gmail.com" data-error-message="Revisa los campos marcados" data-success-message="¡Listo! Se abrió tu correo con el mensaje" data-i18n-attr="data-error-message:contact.error; data-success-message:contact.success" data-appear="right">
+						<div class="field">
+							<input class="field__control" id="campo-nombre" name="name" type="text" autocomplete="name" placeholder=" " required>
+							<label class="field__label" for="campo-nombre" data-i18n="contact.name">Tu nombre</label>
+							<p class="field__error" data-i18n="contact.nameError">Escribe tu nombre.</p>
+						</div>
+						<div class="field">
+							<input class="field__control" id="campo-correo" name="email" type="email" autocomplete="email" placeholder=" " required>
+							<label class="field__label" for="campo-correo" data-i18n="contact.email">Tu correo</label>
+							<p class="field__error" data-i18n="contact.emailError">Escribe un correo válido.</p>
+						</div>
+						<div class="field form-grid__full">
+							<input class="field__control" id="campo-asunto" name="subject" type="text" placeholder=" ">
+							<label class="field__label" for="campo-asunto" data-i18n="contact.subject">Asunto (opcional)</label>
+						</div>
+						<div class="field form-grid__full">
+							<textarea class="field__control field__control--area" id="campo-mensaje" name="message" placeholder=" " required minlength="10"></textarea>
+							<label class="field__label" for="campo-mensaje" data-i18n="contact.message">Tu mensaje</label>
+							<p class="field__error" data-i18n="contact.messageError">Cuéntame un poco más (mínimo 10 caracteres).</p>
+						</div>
+						<div class="cluster form-grid__full">
+							<button class="button button--lg button--shine" type="submit" data-magnetic data-press>
+								<span data-i18n="contact.send">Enviar mensaje</span>
+								<svg class="button__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg>
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ================= Pie ================= -->
+	<footer class="site-footer" data-print-hide>
+		<div class="site-footer__inner">
+			<div class="site-footer__top">
+				<div class="stack stack--sm">
+					<a class="brand" href="#inicio">
+						<span class="brand__mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-logo"/></svg></span>
+						pollo2000
+					</a>
+					<p class="text text--small text--muted" data-i18n="footer.text">Hecho a mano con moons-web-kit: HTML, CSS y JavaScript puros, sin dependencias.</p>
+				</div>
+				<ul class="link-list link-list--stacked" aria-label="Secciones" data-i18n-attr="aria-label:footer.sections">
+					<li><a class="link-list__link" href="#sobre-mi" data-i18n="nav.about">Sobre mí</a></li>
+					<li><a class="link-list__link" href="#proyectos" data-i18n="nav.projects">Proyectos</a></li>
+					<li><a class="link-list__link" href="#cv" data-i18n="nav.cv">CV</a></li>
+					<li><a class="link-list__link" href="#contacto" data-i18n="nav.contact">Contacto</a></li>
+				</ul>
+				<ul class="link-list link-list--stacked" aria-label="Redes" data-i18n-attr="aria-label:hero.social">
+					<li><a class="link-list__link" href="https://github.com/pollo2000">GitHub</a></li>
+					<li><a class="link-list__link" href="https://www.linkedin.com/in/rodrigo-hern%C3%A1ndez-luna-645b62267">LinkedIn</a></li>
+					<li><a class="link-list__link" href="mailto:royhdzluna@gmail.com" data-i18n="hero.mail">Correo</a></li>
+				</ul>
+			</div>
+			<hr class="divider">
+			<div class="site-footer__bottom">
+				<p class="text text--small text--muted">© 2026 Roy Luna</p>
+				<p class="text text--small text--muted" data-i18n="footer.shortcuts">Prueba: cambia el idioma, el modo y el tema desde la barra.</p>
+			</div>
+		</div>
+	</footer>
+
+	<div class="fab" data-show-on-scroll data-print-hide>
+		<a class="icon-button icon-button--primary" href="#inicio" aria-label="Volver arriba" data-i18n-attr="aria-label:projects.top" data-magnetic data-press>
+			<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+		</a>
+	</div>
+
+	<div class="toast-region" data-toast-region aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+/* components/switch.css
+ * Interruptor de dos estados (modo oscuro, animaciones…).
+ *   <button class="switch" role="switch" aria-checked="false" aria-label="…">
+ *     span.switch__thumb > svg.switch__icon.switch__icon--off + svg.switch__icon--on
+ *   </button>
+ * El pulgar se desliza con resorte y gira; los íconos se cruzan. El estado lo
+ * da aria-checked (lo cambia quien controla el switch, p. ej. theme-switch.js).
+ */
+@layer components {
+	.switch {
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+		inline-size: var(--switch-width);
+		block-size: var(--switch-height);
+		padding: var(--switch-gap);
+		border: var(--border-width) solid var(--color-border-strong);
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		color: var(--color-text);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			background-color var(--duration-slow) var(--ease-standard),
+			border-color var(--duration-slow) var(--ease-standard);
+	}
+
+	@media (hover: hover) {
+		.switch:hover {
+			border-color: var(--color-primary);
+		}
+	}
+
+	.switch[aria-checked="true"] {
+		border-color: var(--color-primary);
+		background: var(--color-primary);
+	}
+
+	.switch:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.switch__thumb {
+		display: grid;
+		place-items: center;
+		inline-size: var(--switch-thumb-size);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-control-round);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		box-shadow: var(--shadow-sm);
+		transition:
+			translate var(--duration-slow) var(--ease-spring),
+			rotate var(--duration-slower) var(--ease-spring);
+	}
+
+	.switch[aria-checked="true"] .switch__thumb {
+		translate: var(--switch-travel) 0;
+		rotate: var(--turn-full);
+	}
+
+	.switch__icon {
+		grid-area: 1 / 1;
+		inline-size: var(--switch-icon-size);
+		block-size: var(--switch-icon-size);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition:
+			opacity var(--duration-base) var(--ease-standard),
+			scale var(--duration-slow) var(--ease-spring);
+	}
+
+	.switch__icon--on,
+	.switch[aria-checked="true"] .switch__icon--off {
+		opacity: 0;
+		scale: 0;
+	}
+
+	.switch[aria-checked="true"] .switch__icon--on {
+		opacity: 1;
+		scale: 1;
+	}
+}

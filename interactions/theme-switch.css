@@ -1,0 +1,27 @@
+/* interactions/theme-switch.css
+ * Transición del cambio de tema: el tema nuevo se revela en un círculo que crece
+ * desde el botón pulsado (--theme-reveal-x/-y/-r los escribe theme-switch.js en
+ * <html>; los pseudo-elementos de la View Transition los heredan).
+ * Sin View Transitions o con prefers-reduced-motion el cambio es inmediato.
+ */
+@layer interactions {
+	.is-theme-revealing::view-transition-old(root),
+	.is-theme-revealing::view-transition-new(root) {
+		animation: none;
+		mix-blend-mode: normal;
+	}
+
+	.is-theme-revealing::view-transition-new(root) {
+		animation: theme-reveal var(--theme-reveal-duration) var(--ease-standard);
+	}
+
+	@keyframes theme-reveal {
+		from {
+			clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+		}
+
+		to {
+			clip-path: circle(var(--theme-reveal-r) at var(--theme-reveal-x) var(--theme-reveal-y));
+		}
+	}
+}

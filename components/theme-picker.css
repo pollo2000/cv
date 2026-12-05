@@ -1,0 +1,130 @@
+/* components/theme-picker.css
+ * Lista de temas para elegir (va dentro de un .popover o de cualquier contenedor).
+ *   <div class="theme-picker">
+ *     p.theme-picker__title
+ *     div.theme-picker__grid >
+ *       button.theme-picker__option[data-theme="matcha"][aria-pressed] >
+ *         span.theme-picker__swatches > span.theme-picker__swatch(--secondary|--accent)
+ *         span.theme-picker__name · svg.theme-picker__check
+ *   </div>
+ * Cada opción lleva su propio data-theme: se pinta con los colores del tema que
+ * representa (vista previa real, temas anidados).
+ */
+@layer components {
+	.theme-picker {
+		display: grid;
+		gap: var(--space-sm);
+	}
+
+	.theme-picker__title {
+		margin: 0;
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: var(--text-h5);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+	}
+
+	.theme-picker__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--theme-option-min)), 1fr));
+		gap: var(--space-2xs);
+	}
+
+	.theme-picker__option {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+		padding: var(--space-xs) var(--space-sm);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-bg);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		text-align: start;
+		cursor: pointer;
+		transition:
+			translate var(--duration-slow) var(--ease-spring),
+			border-color var(--duration-base) var(--ease-standard),
+			box-shadow var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.theme-picker__option:hover {
+			translate: 0 var(--lift-distance);
+			border-color: var(--color-border-strong);
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.theme-picker__option[aria-pressed="true"] {
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 var(--border-width) var(--color-primary);
+	}
+
+	.theme-picker__option:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.theme-picker__swatches {
+		display: flex;
+		flex-shrink: 0;
+	}
+
+	.theme-picker__swatch {
+		inline-size: var(--swatch-size);
+		aspect-ratio: var(--ratio-square);
+		border: var(--border-width) solid var(--color-bg);
+		border-radius: var(--radius-circle);
+		background: var(--color-primary);
+	}
+
+	.theme-picker__swatch + .theme-picker__swatch {
+		margin-inline-start: var(--swatch-overlap);
+	}
+
+	.theme-picker__swatch--secondary {
+		background: var(--color-secondary);
+	}
+
+	.theme-picker__swatch--accent {
+		background: var(--color-info);
+	}
+
+	.theme-picker__name {
+		flex-grow: 1;
+	}
+
+	.theme-picker__check {
+		inline-size: var(--theme-option-check);
+		block-size: var(--theme-option-check);
+		flex-shrink: 0;
+		fill: none;
+		stroke: var(--color-primary-text);
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0;
+		scale: 0;
+		transition:
+			opacity var(--duration-base) var(--ease-standard),
+			scale var(--duration-slow) var(--ease-spring);
+	}
+
+	.theme-picker__option[aria-pressed="true"] .theme-picker__check {
+		opacity: 1;
+		scale: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.theme-picker__option:hover {
+				translate: none;
+			}
+		}
+	}
+}

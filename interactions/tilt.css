@@ -1,0 +1,75 @@
+/* interactions/tilt.css
+ * [data-tilt]: inclinación 3D hacia el puntero. [data-tilt="glare"]: con brillo.
+ * La configuración (perspectiva, rotación máxima, escala, brillo) vive en
+ * tokens/interactions.css y tokens/interactions-extra.css.
+ */
+
+/* Variables de ESTADO: las escribe tilt.js en cada instancia.
+ * inherits: false para que un [data-tilt] anidado no herede la rotación del padre. */
+@property --tilt-rot-x {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --tilt-rot-y {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+@property --tilt-current-scale {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 1;
+}
+
+/* El brillo es un ::before del mismo elemento: estas sí heredan para llegar a él */
+@property --tilt-glare-x {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 0px;
+}
+
+@property --tilt-glare-y {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 0px;
+}
+
+/* El transform solo existe mientras la interaction está activa: en reposo
+ * (o sin JS, o con reduced-motion) el elemento queda con transform: none y no
+ * crea un stacking context ni atrapa a los hijos con position: fixed. */
+@layer interactions {
+	[data-tilt].is-tilting {
+		transform:
+			perspective(var(--tilt-perspective))
+			scale(var(--tilt-current-scale))
+			rotateX(var(--tilt-rot-x))
+			rotateY(var(--tilt-rot-y));
+	}
+
+	[data-tilt="glare"] {
+		position: relative;
+	}
+
+	[data-tilt="glare"]::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: var(--z-raised);
+		border-radius: inherit;
+		background: radial-gradient(
+			var(--spotlight-size) circle at var(--tilt-glare-x) var(--tilt-glare-y),
+			var(--tilt-glare-color),
+			transparent
+		);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--duration-slow) var(--ease-out);
+	}
+
+	[data-tilt="glare"].is-tilting::before {
+		opacity: var(--tilt-glare-opacity);
+	}
+}

@@ -1,0 +1,62 @@
+/* components/info-list.css
+ * Lista de datos con ícono (contacto, ubicación, disponibilidad).
+ *   <dl class="info-list">
+ *     div.info-list__row > dt.info-list__term (> svg + texto) · dd.info-list__value
+ *   </dl>
+ */
+@layer components {
+	.info-list {
+		display: grid;
+		gap: var(--space-xs);
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+	}
+
+	.info-list__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3xs) var(--space-sm);
+		padding-block-end: var(--space-xs);
+		border-block-end: var(--border-width) solid var(--color-border);
+	}
+
+	.info-list__row:last-child {
+		padding-block-end: 0;
+		border-block-end: 0;
+	}
+
+	.info-list__term {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		color: var(--color-text-muted);
+		font-weight: var(--weight-medium);
+	}
+
+	.info-list__term svg {
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		fill: none;
+		stroke: var(--color-primary-text);
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.info-list__value {
+		margin: 0;
+		color: var(--color-text);
+		font-weight: var(--weight-semibold);
+		text-align: end;
+		overflow-wrap: anywhere;
+	}
+
+	.info-list__value a {
+		color: inherit;
+		text-decoration-color: var(--accent-line);
+		text-underline-offset: var(--underline-offset);
+	}
+}

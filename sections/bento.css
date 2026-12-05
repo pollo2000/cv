@@ -1,0 +1,33 @@
+/* sections/bento.css
+ * Rejilla tipo "bento": celdas de distinto tamaño que se acomodan solas.
+ *   ul.bento > li.bento__item(--wide|--tall)
+ * Las celdas anchas y altas solo se expanden cuando el contenedor tiene espacio
+ * (container query): en móvil todo queda en una columna.
+ */
+@layer sections {
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--bento-col-min)), 1fr));
+		grid-auto-rows: var(--bento-row);
+		grid-auto-flow: dense;
+		gap: var(--space-md);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		container-type: inline-size;
+	}
+
+	.bento__item {
+		display: grid;
+	}
+
+	@container (width >= 40rem) {
+		.bento__item--wide {
+			grid-column: span var(--bento-span);
+		}
+
+		.bento__item--tall {
+			grid-row: span var(--bento-span);
+		}
+	}
+}

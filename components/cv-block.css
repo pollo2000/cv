@@ -1,0 +1,101 @@
+/* components/cv-block.css
+ * Bloque de un CV (idiomas, educación, herramientas…): cabecera con ícono y
+ * título, y el contenido debajo.
+ *   <article class="cv-block">
+ *     header.cv-block__header > span.cv-block__icon > svg · h3.cv-block__title
+ *     div.cv-block__body > …
+ *   </article>
+ *  - .cv-block--feature: bloque principal (perfil), con una barra del degradado arriba.
+ */
+@layer components {
+	.cv-block {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--grid-fill);
+		align-content: start;
+		gap: var(--space-md);
+		block-size: 100%;
+		padding: var(--card-padding);
+		overflow: hidden;
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		transition:
+			box-shadow var(--duration-slow) var(--ease-out),
+			border-color var(--duration-slow) var(--ease-out),
+			transform var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.cv-block:hover {
+			border-color: var(--color-border-strong);
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.cv-block--feature::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: 0;
+		block-size: var(--theme-card-bar);
+		background: var(--meter-gradient);
+	}
+
+	.cv-block__header {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.cv-block__icon {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		inline-size: var(--cv-icon-box);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-md);
+		background: var(--color-secondary-hover-bg);
+		color: var(--color-primary-text);
+		transition: rotate var(--duration-slower) var(--ease-spring);
+	}
+
+	@media (hover: hover) {
+		.cv-block:hover .cv-block__icon {
+			rotate: var(--brand-hover-rotation);
+		}
+	}
+
+	.cv-block__icon svg {
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.cv-block__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--text-h5);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+	}
+
+	.cv-block__body {
+		display: grid;
+		gap: var(--space-sm);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.cv-block:hover .cv-block__icon {
+				rotate: none;
+			}
+		}
+	}
+}

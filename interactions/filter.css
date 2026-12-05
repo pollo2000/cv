@@ -1,0 +1,15 @@
+/* interactions/filter.css
+ * Entrada de los elementos que vuelven a mostrarse cuando no hay View Transitions.
+ */
+@layer interactions {
+	.is-filter-entering {
+		animation: filter-enter var(--duration-slower) var(--ease-spring) both;
+	}
+
+	@keyframes filter-enter {
+		from {
+			opacity: 0;
+			scale: var(--filter-scale);
+		}
+	}
+}

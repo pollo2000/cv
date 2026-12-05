@@ -1,0 +1,30 @@
+/* interactions/scroll-state.css
+ * Reacciones al estado que scroll-state.js escribe en <html>.
+ * Sin JS no hay data-scroll-state: todo queda visible y en su lugar.
+ */
+@layer interactions {
+	[data-show-on-scroll],
+	[data-hide-on-scroll] {
+		transition:
+			opacity var(--duration-slow) var(--ease-out),
+			translate var(--duration-slow) var(--ease-out),
+			visibility var(--duration-slow) allow-discrete;
+	}
+
+	[data-scroll-state]:not([data-scrolled]) [data-show-on-scroll] {
+		opacity: 0;
+		translate: 0 var(--fab-hidden-shift);
+		visibility: hidden;
+	}
+
+	/* El encabezado no se esconde si algo dentro tiene el foco */
+	[data-scroll-state][data-scrolled][data-scroll-direction="down"] [data-hide-on-scroll]:not(:focus-within) {
+		translate: 0 var(--hide-on-scroll-shift);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-scroll-state][data-scrolled][data-scroll-direction="down"] [data-hide-on-scroll]:not(:focus-within) {
+			translate: none;
+		}
+	}
+}

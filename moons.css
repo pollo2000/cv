@@ -1,0 +1,6 @@
+/* moons.css
+ * Orden de las cascade layers. Se carga SIEMPRE primero.
+ * Cada archivo del kit se envuelve en su propia capa; CSS fuera de una capa
+ * le gana a todas, por eso nada puede quedar sin capa (ni siquiera los demos).
+ */
+@layer tokens, base, components, interactions, sections, overrides, demo;

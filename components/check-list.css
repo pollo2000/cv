@@ -1,0 +1,40 @@
+/* components/check-list.css
+ * Lista con palomitas (certificaciones, logros).
+ *   <ul class="check-list"> li.check-list__item > svg.check-list__icon + div > strong + span.check-list__meta </ul>
+ */
+@layer components {
+	.check-list {
+		display: grid;
+		gap: var(--space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-family: var(--font-body);
+	}
+
+	.check-list__item {
+		display: flex;
+		align-items: start;
+		gap: var(--space-xs);
+		color: var(--color-text);
+		line-height: var(--line-height-heading);
+	}
+
+	.check-list__icon {
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		flex-shrink: 0;
+		fill: none;
+		stroke: var(--color-success-text);
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.check-list__meta {
+		display: block;
+		margin-block-start: var(--space-3xs);
+		color: var(--color-text-muted);
+		font-size: var(--text-small);
+	}
+}

@@ -1,0 +1,43 @@
+/* interactions/i18n.css
+ *  - Al cambiar de idioma, la página vieja se desvanece y la nueva entra con un
+ *    leve desenfoque (View Transition; sin soporte, el cambio es inmediato).
+ *  - .is-i18n-pending (lo pone theme-boot.js al cargar si el idioma guardado no es
+ *    el del HTML): oculta el cuerpo hasta aplicar el diccionario, para no mostrar
+ *    un idioma y luego el otro. Si el JS falla, aparece solo tras
+ *    --i18n-pending-timeout.
+ */
+@layer interactions {
+	.is-i18n-swapping::view-transition-old(root) {
+		animation: i18n-out var(--i18n-swap-duration) var(--ease-in) both;
+	}
+
+	.is-i18n-swapping::view-transition-new(root) {
+		animation: i18n-in var(--i18n-swap-duration) var(--ease-out) var(--i18n-swap-duration) both;
+	}
+
+	@keyframes i18n-out {
+		to {
+			opacity: 0;
+			filter: blur(var(--i18n-blur));
+		}
+	}
+
+	@keyframes i18n-in {
+		from {
+			opacity: 0;
+			filter: blur(var(--i18n-blur));
+			translate: 0 var(--i18n-shift);
+		}
+	}
+
+	.is-i18n-pending body {
+		opacity: 0;
+		animation: i18n-fallback var(--duration-instant) var(--i18n-pending-timeout) forwards;
+	}
+
+	@keyframes i18n-fallback {
+		to {
+			opacity: 1;
+		}
+	}
+}

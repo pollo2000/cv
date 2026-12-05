@@ -1,0 +1,24 @@
+/* sections/stack.css
+ * Pila vertical con espacio uniforme entre sus hijos.
+ *  - .stack--sm / .stack--lg: menos o más espacio.
+ */
+@layer sections {
+	.stack {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		gap: var(--space-md);
+	}
+
+	.stack--sm {
+		gap: var(--space-xs);
+	}
+
+	.stack--lg {
+		gap: var(--space-xl);
+	}
+
+	.stack--stretch {
+		justify-items: stretch;
+	}
+}

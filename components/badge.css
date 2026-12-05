@@ -1,0 +1,63 @@
+/* components/badge.css
+ * Píldora de estado con un punto.
+ *   <p class="badge"> span.badge__dot + texto </p>
+ *  - .is-open / .is-closed: estado (lo pone open-status.js).
+ * Respeta el atributo hidden aunque tenga display propio.
+ */
+@layer components {
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		margin: 0;
+		padding: var(--space-3xs) var(--space-xs);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+	}
+
+	.badge[hidden] {
+		display: none;
+	}
+
+	.badge__dot {
+		inline-size: var(--badge-dot-size);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-circle);
+		background: currentColor;
+	}
+
+	.badge.is-open {
+		border-color: transparent;
+		background: var(--color-success-bg);
+		color: var(--color-success-text);
+	}
+
+	.badge.is-open .badge__dot {
+		animation: badge-pulse var(--duration-slower) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	.badge.is-closed {
+		border-color: transparent;
+		background: var(--color-danger-bg);
+		color: var(--color-danger-text);
+	}
+
+	@keyframes badge-pulse {
+		to {
+			opacity: var(--opacity-muted);
+			scale: var(--badge-pulse-scale);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.badge.is-open .badge__dot {
+			animation: none;
+		}
+	}
+}

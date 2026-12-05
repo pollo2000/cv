@@ -1,0 +1,66 @@
+/* components/toast.css
+ * Avisos breves abajo al centro.
+ *   <div class="toast-region" data-toast-region aria-live="polite"></div>
+ *   (toast.js agrega) p.toast > svg.toast__icon + span
+ * Colores invertidos (texto sobre --color-text): contraste igual al del cuerpo.
+ * Entra con @starting-style; .is-leaving lo desvanece antes de quitarlo.
+ */
+@layer components {
+	.toast-region {
+		position: fixed;
+		inset-block-end: var(--fab-offset);
+		inset-inline: 0;
+		z-index: var(--z-toast);
+		display: grid;
+		justify-items: center;
+		gap: var(--space-2xs);
+		padding-inline: var(--space-sm);
+		pointer-events: none;
+	}
+
+	.toast {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		max-inline-size: var(--toast-max-width);
+		margin: 0;
+		padding: var(--space-xs) var(--space-md);
+		border-radius: var(--radius-pill);
+		background: var(--color-text);
+		color: var(--color-bg);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		box-shadow: var(--shadow-lg);
+		pointer-events: auto;
+		transition:
+			opacity var(--duration-base) var(--ease-out),
+			translate var(--duration-slow) var(--ease-spring),
+			scale var(--duration-slow) var(--ease-spring);
+	}
+
+	@starting-style {
+		.toast {
+			opacity: 0;
+			translate: 0 var(--toast-shift);
+			scale: var(--popover-scale);
+		}
+	}
+
+	.toast.is-leaving {
+		opacity: 0;
+		translate: 0 var(--toast-shift);
+	}
+
+	.toast__icon {
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		flex-shrink: 0;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+}

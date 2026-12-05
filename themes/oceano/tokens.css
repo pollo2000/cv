@@ -1,0 +1,117 @@
+/* themes/oceano/tokens.css
+ * Mar abierto: azul cielo de día y abismo de noche.
+ * Dos paletas completas de la misma familia (D12):
+ *  - oceano: modo claro;
+ *  - oceano-noche: modo oscuro.
+ * Solo colores base, mezclas, fuentes, radios y sombras: los derivados (hover,
+ * active, disabled, *-bg, *-text, --focus-ring-color) se calculan en
+ * tokens/semantic.css y aquí no se declaran. Las --mix-*-text son la mezcla
+ * mínima que llega a 4.6:1 (margen sobre AA), medida como check.py.
+ */
+@layer tokens {
+	[data-theme="oceano"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #F0F6FA;
+		--color-surface: #F7FBFD;
+		--color-surface-raised: #FFFFFF;
+		--color-overlay: rgba(14, 34, 51, 0.55);
+
+		/* ---------- Texto ---------- */
+		--color-text: #0E2233;
+		--color-text-muted: #4A6377;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #D5E3EC;
+		--color-border-strong: #6E8899;
+		--color-border-focus: #0A5F85;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #0A5F85;
+		--color-on-primary: #FFFFFF;
+		--color-secondary: #14B8A6;
+
+		/* ---------- Estados ---------- */
+		--color-success: #15803D;
+		--color-warning: #B45309;
+		--color-danger: #C2410C;
+		--color-info: #2563EB;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 47%;
+		--mix-success-text: 14%;
+		--mix-warning-text: 14%;
+		--mix-danger-text: 13%;
+		--mix-info-text: 12%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'DM Sans', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Medianas; botones rectangulares redondeados ---------- */
+		--radius-sm: 4px;
+		--radius-md: 8px;
+		--radius-lg: 12px;
+		--radius-xl: 16px;
+		--radius-pill: 10px;
+		--radius-control-round: 10px;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(14, 34, 51, 0.10);
+		--shadow-md: 0 8px 24px rgba(14, 34, 51, 0.14);
+		--shadow-lg: 0 16px 48px rgba(14, 34, 51, 0.18);
+	}
+
+	[data-theme="oceano-noche"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #07141F;
+		--color-surface: #0D1F2D;
+		--color-surface-raised: #13293A;
+		--color-overlay: rgba(7, 20, 31, 0.7);
+
+		/* ---------- Texto ---------- */
+		--color-text: #E3F1FA;
+		--color-text-muted: #93AEC2;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #1F3A4F;
+		--color-border-strong: #5E7D93;
+		--color-border-focus: #38BDF8;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #38BDF8;
+		--color-on-primary: #07141F;
+		--color-secondary: #2DD4BF;
+
+		/* ---------- Estados ---------- */
+		--color-success: #4ADE80;
+		--color-warning: #FBBF24;
+		--color-danger: #F87171;
+		--color-info: #93C5FD;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 0%;
+		--mix-success-text: 0%;
+		--mix-warning-text: 0%;
+		--mix-danger-text: 1%;
+		--mix-info-text: 0%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'DM Sans', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Medianas; botones rectangulares redondeados ---------- */
+		--radius-sm: 4px;
+		--radius-md: 8px;
+		--radius-lg: 12px;
+		--radius-xl: 16px;
+		--radius-pill: 10px;
+		--radius-control-round: 10px;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+		--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+		--shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+	}
+}

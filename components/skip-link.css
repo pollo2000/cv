@@ -1,0 +1,27 @@
+/* components/skip-link.css
+ * Enlace "Saltar al contenido": primer elemento enfocable de la página.
+ * Fuera de la vista hasta que recibe el foco con el teclado.
+ */
+@layer components {
+	.skip-link {
+		position: absolute;
+		inset-inline-start: var(--space-sm);
+		inset-block-start: var(--space-sm);
+		z-index: var(--z-toast);
+		padding: var(--space-2xs) var(--space-sm);
+		border-radius: var(--radius-pill);
+		background: var(--color-primary);
+		color: var(--color-on-primary);
+		font-family: var(--font-body);
+		font-weight: var(--weight-semibold);
+		text-decoration: none;
+		translate: 0 var(--skip-link-shift);
+		transition: translate var(--duration-base) var(--ease-out);
+	}
+
+	.skip-link:focus-visible {
+		translate: none;
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+}

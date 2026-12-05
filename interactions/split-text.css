@@ -1,0 +1,29 @@
+/* interactions/split-text.css
+ * Letras de [data-split] (las crea split-text.js). Antes de entrar en pantalla
+ * están abajo, giradas y transparentes; con .is-split-visible suben en cascada.
+ * Sin JS el texto se ve normal (no hay .is-split).
+ */
+@layer interactions {
+	.split__word {
+		display: inline-block;
+		white-space: nowrap;
+	}
+
+	.is-split .split__char {
+		display: inline-block;
+		opacity: 0;
+		translate: 0 var(--split-distance);
+		rotate: var(--split-rotation);
+		transition:
+			opacity var(--split-duration) var(--ease-out),
+			translate var(--split-duration) var(--ease-spring),
+			rotate var(--split-duration) var(--ease-spring);
+		transition-delay: calc(var(--split-index, 0) * var(--split-stagger));
+	}
+
+	.is-split.is-split-visible .split__char {
+		opacity: 1;
+		translate: none;
+		rotate: none;
+	}
+}

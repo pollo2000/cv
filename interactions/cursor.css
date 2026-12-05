@@ -1,0 +1,102 @@
+/* interactions/cursor.css
+ * Punto y anillo que crea cursor.js. Decorativos: no reciben eventos.
+ */
+@property --cursor-dot-x {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --cursor-dot-y {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --cursor-ring-x {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --cursor-ring-y {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@layer interactions {
+	.cursor {
+		position: fixed;
+		inset: 0;
+		z-index: var(--z-toast);
+		pointer-events: none;
+		transition: opacity var(--duration-base) var(--ease-standard);
+	}
+
+	.cursor.is-hidden {
+		opacity: 0;
+	}
+
+	.cursor__dot,
+	.cursor__ring {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		border-radius: var(--radius-circle);
+		transform: translate(var(--cursor-center), var(--cursor-center));
+		/* scale se aplica antes que transform: con el origen en la esquina (que
+		 * tras el -50% queda sobre el puntero) crece parejo alrededor del mouse */
+		transform-origin: top left;
+	}
+
+	.cursor__dot {
+		inline-size: var(--cursor-dot-size);
+		aspect-ratio: var(--ratio-square);
+		background: var(--color-primary);
+		translate: var(--cursor-dot-x) var(--cursor-dot-y);
+	}
+
+	.cursor__ring {
+		display: grid;
+		place-items: center;
+		inline-size: var(--cursor-ring-size);
+		aspect-ratio: var(--ratio-square);
+		border: var(--underline-thickness) solid var(--color-primary);
+		translate: var(--cursor-ring-x) var(--cursor-ring-y);
+		transition:
+			scale var(--duration-slow) var(--ease-spring),
+			background-color var(--duration-base) var(--ease-standard),
+			border-color var(--duration-base) var(--ease-standard);
+	}
+
+	.cursor.is-hovering .cursor__ring {
+		scale: var(--cursor-hover-scale);
+		background: var(--color-secondary-hover-bg);
+	}
+
+	.cursor.is-labeled .cursor__ring {
+		scale: var(--cursor-label-scale);
+		border-color: transparent;
+		background: var(--color-primary);
+	}
+
+	.cursor.is-pressed .cursor__ring {
+		scale: var(--cursor-press-scale);
+	}
+
+	.cursor__label {
+		color: var(--color-on-primary);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-bold);
+		white-space: nowrap;
+		scale: calc(1 / var(--cursor-label-scale));
+		opacity: 0;
+		transition: opacity var(--duration-base) var(--ease-standard);
+	}
+
+	.cursor.is-labeled .cursor__label {
+		opacity: 1;
+	}
+}

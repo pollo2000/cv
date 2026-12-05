@@ -1,0 +1,10 @@
+/* base/theme.css
+ * Aplica la superficie y el color del tema a cualquier contenedor con
+ * data-theme (la página entera en <html> o una sección con otro tema).
+ */
+@layer base {
+	[data-theme] {
+		background: var(--color-bg);
+		color: var(--color-text);
+	}
+}

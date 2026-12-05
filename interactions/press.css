@@ -1,0 +1,70 @@
+/* interactions/press.css
+ * [data-press]: respuesta al hacer clic. El elemento se comprime un poco
+ * (propiedad scale, combinable con translate y transform) y press.js dibuja
+ * una onda (ripple) desde el punto del clic, o desde el centro con teclado.
+ * Configuración en tokens/interactions-extra.css (--press-*).
+ * La transición de scale la define el component.
+ */
+
+/* Estado de cada onda: lo escribe press.js en el <span> (inherits: false) */
+@property --press-left {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --press-top {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --press-size {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@layer interactions {
+	[data-press] {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	[data-press]:active:not(:disabled) {
+		scale: var(--press-scale);
+	}
+
+	.press__ripple {
+		position: absolute;
+		left: var(--press-left);
+		top: var(--press-top);
+		z-index: var(--z-below);
+		width: var(--press-size);
+		height: var(--press-size);
+		border-radius: var(--radius-circle);
+		background: currentColor;
+		pointer-events: none;
+		animation: press-ripple var(--press-ripple-duration) var(--ease-out) forwards;
+	}
+
+	@keyframes press-ripple {
+		from {
+			scale: 0;
+			opacity: var(--press-ripple-opacity);
+		}
+
+		to {
+			scale: 1;
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-press]:active:not(:disabled) {
+			scale: none;
+		}
+	}
+}

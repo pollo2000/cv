@@ -1,0 +1,127 @@
+/* components/timeline.css
+ * Línea de tiempo vertical (trayectoria, experiencia).
+ *   <ol class="timeline">
+ *     li.timeline__item > div.timeline__card >
+ *       p.timeline__date · h3.timeline__title · p.timeline__place · p.timeline__text
+ *   </ol>
+ * La línea de color se llena según --scroll-progress (0…1), que escribe
+ * scroll-progress.js si la lista lleva data-scroll-progress. Sin JS vale 1: llena.
+ */
+@layer components {
+	.timeline {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--grid-fill);
+		gap: var(--space-lg);
+		margin: 0;
+		padding: 0 0 0 var(--timeline-indent);
+		list-style: none;
+		font-family: var(--font-body);
+	}
+
+	.timeline::before,
+	.timeline::after {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: var(--timeline-line-offset);
+		inline-size: var(--timeline-line);
+		border-radius: var(--radius-pill);
+		background: var(--color-border);
+	}
+
+	.timeline::after {
+		background: var(--timeline-fill);
+		transform-origin: center top;
+		scale: 1 var(--scroll-progress, 1);
+	}
+
+	.timeline__item {
+		position: relative;
+	}
+
+	.timeline__item::before {
+		content: '';
+		position: absolute;
+		inset-block-start: var(--timeline-dot-top);
+		inset-inline-start: var(--timeline-dot-start);
+		z-index: var(--z-raised);
+		inline-size: var(--timeline-dot);
+		aspect-ratio: var(--ratio-square);
+		border: var(--timeline-dot-ring) solid var(--color-primary);
+		border-radius: var(--radius-circle);
+		background: var(--color-surface-raised);
+		box-shadow: 0 0 0 var(--timeline-dot-ring) var(--color-bg);
+		transition: scale var(--duration-slow) var(--ease-spring);
+	}
+
+	@media (hover: hover) {
+		.timeline__item:hover::before {
+			scale: var(--timeline-dot-hover);
+		}
+	}
+
+	.timeline__card {
+		display: grid;
+		min-inline-size: 0;
+		overflow-wrap: break-word;
+		hyphens: auto;
+		gap: var(--space-2xs);
+		padding: var(--space-md);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		transition:
+			translate var(--duration-slow) var(--ease-out),
+			border-color var(--duration-slow) var(--ease-out),
+			box-shadow var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.timeline__item:hover .timeline__card {
+			translate: var(--space-3xs) 0;
+			border-color: var(--color-border-strong);
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.timeline__date {
+		margin: 0;
+		color: var(--color-primary-text);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		letter-spacing: var(--letter-spacing-wide);
+	}
+
+	.timeline__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--text-h4);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+	}
+
+	.timeline__place {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+	}
+
+	.timeline__text {
+		margin: 0;
+		color: var(--color-text-muted);
+		line-height: var(--line-height-body);
+		text-wrap: pretty;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.timeline__item:hover .timeline__card {
+				translate: none;
+			}
+		}
+	}
+}

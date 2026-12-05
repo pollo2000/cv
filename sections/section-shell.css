@@ -1,0 +1,36 @@
+/* sections/section-shell.css
+ * Contenedor de una sección de página: espacio vertical, ancho máximo y la
+ * cabecera (eyebrow + título + texto) separada del cuerpo.
+ *   section.section-shell > div.section-shell__inner > header.section-shell__header + …
+ *  - .section-shell__header--center: cabecera centrada.
+ *  - .section-shell--flush-top: sin espacio arriba (sigue a una banda).
+ */
+@layer sections {
+	.section-shell {
+		padding: var(--section-padding-block) var(--section-padding-inline);
+	}
+
+	.section-shell--flush-top {
+		padding-block-start: 0;
+	}
+
+	.section-shell__inner {
+		display: grid;
+		gap: var(--space-2xl);
+		max-inline-size: var(--container-wide);
+		margin-inline: auto;
+	}
+
+	.section-shell__header {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-sm);
+		max-inline-size: var(--container-narrow);
+	}
+
+	.section-shell__header--center {
+		justify-items: center;
+		margin-inline: auto;
+		text-align: center;
+	}
+}

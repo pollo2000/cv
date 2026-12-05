@@ -1,0 +1,73 @@
+/* interactions/appear.css
+ * Entrada suave (opacidad + desplazamiento) de un elemento.
+ *  - [data-appear]: al entrar en pantalla con el scroll. appear.js agrega
+ *    .is-appear-pending SOLO a los que están fuera de la pantalla al cargar:
+ *    sin JS, o con lo que ya se ve, no hay nada oculto ni parpadeo.
+ *  - [data-appear="intro"]: al cargar la página, solo con CSS (no necesita JS).
+ *  - Variantes de [data-appear]: "left", "right" (de lado), "zoom" (crece) y
+ *    "flip" (gira desde atrás en 3D).
+ * Escalonado: style="--appear-order: 2" retrasa la entrada 2 × --appear-stagger.
+ * Usa translate: no lo pongas en el mismo elemento que magnetic (usa un envoltorio).
+ */
+@layer interactions {
+	[data-appear] {
+		transition:
+			opacity var(--appear-duration) var(--ease-out),
+			translate var(--appear-duration) var(--ease-out),
+			scale var(--appear-duration) var(--ease-spring),
+			transform var(--appear-duration) var(--ease-out);
+		transition-delay: calc(var(--appear-order, 0) * var(--appear-stagger));
+	}
+
+	[data-appear].is-appear-pending {
+		opacity: 0;
+		translate: 0 var(--appear-distance);
+	}
+
+	[data-appear="left"].is-appear-pending {
+		translate: var(--appear-distance-neg) 0;
+	}
+
+	[data-appear="right"].is-appear-pending {
+		translate: var(--appear-distance) 0;
+	}
+
+	[data-appear="zoom"].is-appear-pending {
+		translate: none;
+		scale: var(--appear-scale);
+	}
+
+	[data-appear="flip"].is-appear-pending {
+		translate: none;
+		transform: perspective(var(--appear-perspective)) rotateX(var(--appear-rotation));
+	}
+
+	[data-appear="intro"] {
+		animation: appear-intro var(--appear-duration) var(--ease-out) backwards;
+		animation-delay: calc(var(--appear-order, 0) * var(--appear-stagger));
+	}
+
+	@keyframes appear-intro {
+		from {
+			opacity: 0;
+			translate: 0 var(--appear-distance);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-appear] {
+			transition: none;
+		}
+
+		[data-appear="intro"] {
+			animation: none;
+		}
+
+		[data-appear].is-appear-pending {
+			opacity: 1;
+			translate: none;
+			scale: none;
+			transform: none;
+		}
+	}
+}

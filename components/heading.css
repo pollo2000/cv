@@ -1,0 +1,84 @@
+/* components/heading.css
+ * Títulos con la fuente del tema. El nivel semántico (h1…h6) lo decide el
+ * HTML; el tamaño, el modificador:
+ *  - .heading: tamaño h2 (título de sección).
+ *  - .heading--display: el título grande del hero.
+ *  - .heading--h1, --h3, --h4: otros tamaños.
+ *  - .heading--caps: mayúsculas en peso regular, con aire entre letras.
+ *  - .heading__accent: palabra destacada en itálica y color de acento.
+ *  - .heading__gradient: palabra con el degradado del tema que se desplaza
+ *    (primary-text → secondary-text, las dos cumplen AA).
+ */
+@layer components {
+	.heading {
+		margin: 0;
+		max-inline-size: var(--measure-heading);
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: var(--text-h2);
+		font-weight: var(--weight-medium);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-tight);
+		text-wrap: balance;
+	}
+
+	.heading--display {
+		font-size: var(--text-display);
+		line-height: var(--line-height-display);
+		letter-spacing: var(--letter-spacing-display);
+	}
+
+	.heading--h1 {
+		font-size: var(--text-h1);
+	}
+
+	.heading--h3 {
+		font-size: var(--text-h3);
+		font-weight: var(--weight-semibold);
+	}
+
+	.heading--h4 {
+		font-size: var(--text-h4);
+		font-weight: var(--weight-semibold);
+	}
+
+	.heading--caps {
+		font-weight: var(--weight-regular);
+		letter-spacing: var(--letter-spacing-caps);
+		text-transform: uppercase;
+	}
+
+	.heading__accent {
+		color: var(--color-secondary-text);
+		font-style: italic;
+		font-weight: var(--weight-regular);
+	}
+
+	.heading__gradient {
+		background: var(--text-gradient);
+		background-size: var(--gradient-size);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: heading-gradient var(--gradient-duration) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	@keyframes heading-gradient {
+		to {
+			background-position: var(--gradient-end);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.heading__gradient {
+			background: none;
+			color: CanvasText;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.heading__gradient {
+			animation: none;
+		}
+	}
+}

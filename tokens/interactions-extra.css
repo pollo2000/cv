@@ -1,0 +1,229 @@
+/* tokens/interactions-extra.css
+ * Configuración de las interactions nuevas (spotlight, magnetic, press, appear,
+ * open-status). Mismo patrón que tokens/interactions.css: @property con
+ * inherits: true y el initial-value como valor por defecto, para que el JS lea
+ * valores ya computados (px, s) y se puedan sobrescribir por tema o instancia.
+ * (@property no participa en la cascada, por eso no va dentro de @layer.)
+ */
+
+/* ---------- Spotlight: luz que sigue al puntero ---------- */
+@property --spotlight-size {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 380px;
+}
+
+/* ---------- Magnetic: el elemento se acerca al puntero ---------- */
+@property --magnetic-strength {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.3;
+}
+
+@property --magnetic-max-offset {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 10px;
+}
+
+/* ---------- Press: ripple y compresión al hacer clic ---------- */
+@property --press-scale {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.96;
+}
+
+@property --press-ripple-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 650ms;
+}
+
+@property --press-ripple-opacity {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.28;
+}
+
+/* ---------- Appear: entrada al hacer scroll ---------- */
+@property --appear-distance {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 28px;
+}
+
+@property --appear-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 800ms;
+}
+
+@property --appear-stagger {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 90ms;
+}
+
+/* Fracción visible del elemento para empezar la entrada (threshold del observer) */
+@property --appear-threshold {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.15;
+}
+
+/* ---------- Open status: "abierto ahora" según el horario ---------- */
+@property --open-status-refresh {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 60s;
+}
+
+/* ---------- Tilt: brillo que sigue al puntero ---------- */
+@property --tilt-glare-opacity {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.18;
+}
+
+/* ---------- Parallax: fracción del scroll que se desplaza el elemento ---------- */
+@property --parallax-speed {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.15;
+}
+
+/* ---------- Counter: cuenta hasta el número al entrar en pantalla ---------- */
+@property --counter-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 1800ms;
+}
+
+/* ---------- Typewriter: escribe y borra frases ---------- */
+@property --typewriter-type {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 70ms;
+}
+
+@property --typewriter-delete {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 35ms;
+}
+
+@property --typewriter-hold {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 1800ms;
+}
+
+/* ---------- Split: letras que entran una por una ---------- */
+@property --split-stagger {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 28ms;
+}
+
+@property --split-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 700ms;
+}
+
+@property --split-distance {
+	syntax: '<length-percentage>';
+	inherits: true;
+	initial-value: 110%;
+}
+
+@property --split-rotation {
+	syntax: '<angle>';
+	inherits: true;
+	initial-value: 8deg;
+}
+
+/* ---------- Scrollspy: línea del viewport (fracción) que decide la sección activa ---------- */
+@property --scrollspy-line {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.35;
+}
+
+/* ---------- Scroll state: desde dónde cuenta como "scrolled" y tolerancia de dirección ---------- */
+@property --scroll-state-threshold {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 160px;
+}
+
+@property --scroll-state-tolerance {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 8px;
+}
+
+/* ---------- Cursor: suavizado del anillo (0 = no se mueve, 1 = sin retraso) ---------- */
+@property --cursor-smoothing {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0.2;
+}
+
+/* ---------- Toast: cuánto tiempo se queda ---------- */
+@property --toast-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 3200ms;
+}
+
+/* ---------- i18n: duración del desvanecido al cambiar de idioma ---------- */
+@property --i18n-swap-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 220ms;
+}
+
+/* ---------- Theme switch: duración de la transición circular ---------- */
+@property --theme-reveal-duration {
+	syntax: '<time>';
+	inherits: true;
+	initial-value: 750ms;
+}
+
+@layer tokens {
+	:root,
+	[data-theme] {
+		/* Color de la luz del spotlight: sigue al tema (por eso no es @property) */
+		--spotlight-color: color-mix(in oklab, var(--color-secondary) 20%, transparent);
+		/* Brillo del tilt */
+		--tilt-glare-color: color-mix(in oklab, var(--color-surface-raised) 80%, transparent);
+	}
+
+	:root {
+		/* ---------- Appear: variantes de entrada ---------- */
+		--appear-scale: 0.9;
+		--appear-rotation: 10deg;
+		--appear-perspective: 900px;
+		--appear-distance-neg: -28px;
+
+		/* ---------- Cursor: tamaños ---------- */
+		--cursor-dot-size: 0.5rem;
+		--cursor-ring-size: 2.25rem;
+		--cursor-hover-scale: 1.8;
+		--cursor-press-scale: 0.8;
+		--cursor-label-scale: 2.6;
+		--cursor-center: -50%;
+
+		/* ---------- Filter: entrada de los elementos que vuelven a mostrarse ---------- */
+		--filter-scale: 0.92;
+
+		/* ---------- Scroll state: cuánto sube el encabezado al esconderse ---------- */
+		--hide-on-scroll-shift: calc(-100% - 1rem);
+
+		/* ---------- i18n: si el diccionario no llega, la página se muestra igual tras este tiempo ---------- */
+		--i18n-pending-timeout: 1.2s;
+		--i18n-blur: 6px;
+		--i18n-shift: 0.5rem;
+	}
+}

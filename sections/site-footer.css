@@ -1,0 +1,31 @@
+/* sections/site-footer.css
+ * Pie de página: bloque superior (marca, texto y enlaces) e inferior (créditos).
+ *   footer.site-footer > div.site-footer__inner > div.site-footer__top + hr.divider + div.site-footer__bottom
+ */
+@layer sections {
+	.site-footer {
+		padding: var(--space-2xl) var(--section-padding-inline) var(--space-lg);
+	}
+
+	.site-footer__inner {
+		display: grid;
+		gap: var(--space-lg);
+		max-inline-size: var(--container-wide);
+		margin-inline: auto;
+	}
+
+	.site-footer__top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		justify-content: space-between;
+		gap: var(--space-xl);
+	}
+
+	.site-footer__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-sm);
+	}
+}

@@ -1,0 +1,18 @@
+/* sections/stage.css
+ * Escenario con un fondo decorativo detrás del contenido (el hero con .aurora).
+ *   section.stage > div.stage__backdrop (aria-hidden) + contenido
+ * Solo posición y capas: el fondo es del component que va en el backdrop.
+ */
+@layer sections {
+	.stage {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+	}
+
+	.stage__backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: var(--z-below);
+	}
+}

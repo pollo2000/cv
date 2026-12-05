@@ -1,0 +1,60 @@
+/* components/segmented.css
+ * Grupo de opciones excluyentes con un indicador que se desliza (idioma, vista…).
+ *   <div class="segmented" role="group" aria-label="…" style="--segmented-count: 2; --segmented-index: 0">
+ *     span.segmented__indicator (aria-hidden)
+ *     button.segmented__option[aria-pressed="true"] · button.segmented__option[aria-pressed="false"]
+ *   </div>
+ * La posición del indicador sale de --segmented-index (0, 1, …), que actualiza
+ * quien controla el grupo (por ejemplo i18n.js). Sin JS queda en la opción inicial.
+ */
+@layer components {
+	.segmented {
+		position: relative;
+		display: inline-grid;
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+		flex-shrink: 0;
+		padding: var(--segmented-pad);
+		border: var(--border-width) solid var(--color-border-strong);
+		border-radius: var(--radius-pill);
+		background: var(--color-surface);
+		isolation: isolate;
+	}
+
+	.segmented__indicator {
+		position: absolute;
+		inset-block: var(--segmented-pad);
+		inset-inline-start: var(--segmented-pad);
+		z-index: var(--z-below);
+		inline-size: calc((100% - var(--segmented-pad) - var(--segmented-pad)) / var(--segmented-count));
+		border-radius: var(--radius-pill);
+		background: var(--color-primary);
+		box-shadow: var(--shadow-sm);
+		translate: calc(var(--segmented-index) * 100%) 0;
+		transition: translate var(--duration-slow) var(--ease-spring);
+	}
+
+	.segmented__option {
+		padding: var(--space-3xs) var(--space-xs);
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-wide);
+		cursor: pointer;
+		transition: color var(--duration-slow) var(--ease-standard);
+	}
+
+	.segmented__option[aria-pressed="true"] {
+		color: var(--color-on-primary);
+	}
+
+	.segmented__option:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+}

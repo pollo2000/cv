@@ -1,0 +1,53 @@
+/* components/touch-note.css
+ * Aviso para pantallas táctiles: algunos efectos (tilt, spotlight, cursor,
+ * botones magnéticos) siguen al mouse y no tienen equivalente al tocar.
+ *   <aside class="touch-note" data-touch-note hidden>
+ *     svg.touch-note__icon · p.touch-note__text · button.icon-button.touch-note__close
+ *   </aside>
+ * Empieza con hidden: touch-note.js lo muestra si no se cerró antes. Solo se
+ * ve en dispositivos sin hover; con mouse nunca aparece.
+ */
+@layer components {
+	.touch-note {
+		display: none;
+	}
+
+	@media (hover: none) {
+		.touch-note:not([hidden]) {
+			display: flex;
+			align-items: center;
+			gap: var(--space-xs);
+			margin: var(--space-sm) var(--section-padding-inline) 0;
+			padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-sm);
+			border: var(--border-width) solid var(--color-border);
+			border-radius: var(--radius-lg);
+			background: var(--color-surface-raised);
+			color: var(--color-text-muted);
+			font-family: var(--font-body);
+			font-size: var(--text-small);
+			line-height: var(--line-height-body);
+			box-shadow: var(--shadow-sm);
+		}
+	}
+
+	.touch-note__icon {
+		inline-size: var(--icon-size);
+		block-size: var(--icon-size);
+		flex-shrink: 0;
+		fill: none;
+		stroke: var(--color-primary-text);
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.touch-note__text {
+		flex-grow: 1;
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	.touch-note__close {
+		flex-shrink: 0;
+	}
+}

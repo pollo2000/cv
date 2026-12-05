@@ -1,0 +1,17 @@
+/* interactions/mailto-form.css
+ * Tras un intento de envío con errores (.is-submitted), los campos inválidos
+ * se marcan igual que con :user-invalid (mismo aspecto que .field).
+ */
+@layer interactions {
+	.is-submitted .field__control:invalid {
+		border-color: var(--color-danger);
+	}
+
+	.is-submitted .field__control:invalid + .field__label {
+		color: var(--color-danger-text);
+	}
+
+	.is-submitted .field:has(.field__control:invalid) .field__error {
+		display: block;
+	}
+}

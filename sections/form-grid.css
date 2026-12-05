@@ -1,0 +1,16 @@
+/* sections/form-grid.css
+ * Rejilla de un formulario: campos lado a lado si caben, y los marcados como
+ * completos (mensaje, botones) a todo lo ancho.
+ *   form.form-grid > .field … + .form-grid__full
+ */
+@layer sections {
+	.form-grid {
+		display: grid;
+		grid-template-columns: [full-start] repeat(auto-fit, minmax(min(100%, var(--form-field-min)), 1fr)) [full-end];
+		gap: var(--space-md);
+	}
+
+	.form-grid__full {
+		grid-column: full;
+	}
+}

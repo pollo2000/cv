@@ -1,0 +1,117 @@
+/* components/avatar.css
+ * Retrato (o monograma) en un círculo con un anillo de color que gira y una
+ * órbita punteada con dos puntos.
+ *   <div class="avatar" role="img" aria-label="…">
+ *     span.avatar__orbit (aria-hidden)
+ *     span.avatar__inner > img.avatar__img | span.avatar__monogram
+ *   </div>
+ * Quieto con prefers-reduced-motion.
+ */
+@layer components {
+	.avatar {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: var(--avatar-size);
+		aspect-ratio: var(--ratio-square);
+		isolation: isolate;
+	}
+
+	.avatar::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: var(--z-below);
+		border-radius: var(--radius-circle);
+		background: var(--ring-gradient);
+		animation: avatar-spin var(--avatar-ring-duration) var(--ease-linear) infinite;
+	}
+
+	.avatar__inner {
+		position: absolute;
+		inset: var(--avatar-ring-width);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		border-radius: var(--radius-circle);
+		background: var(--color-surface-raised);
+	}
+
+	.avatar__img {
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+	}
+
+	.avatar__monogram {
+		background: var(--text-gradient);
+		background-size: var(--gradient-size);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		font-family: var(--font-heading);
+		font-size: calc(var(--avatar-size) * var(--avatar-monogram-size));
+		font-weight: var(--weight-bold);
+		line-height: 1;
+		letter-spacing: var(--letter-spacing-display);
+		animation: avatar-gradient var(--gradient-duration) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	.avatar__orbit {
+		position: absolute;
+		inset: var(--avatar-orbit-inset);
+		border: var(--border-width) dashed var(--color-border-strong);
+		border-radius: var(--radius-circle);
+		pointer-events: none;
+		animation: avatar-spin var(--avatar-orbit-duration) var(--ease-linear) infinite reverse;
+	}
+
+	.avatar__orbit::before,
+	.avatar__orbit::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inline-size: var(--avatar-orbit-dot);
+		aspect-ratio: var(--ratio-square);
+		margin-inline: auto;
+		border-radius: var(--radius-circle);
+		background: var(--color-secondary);
+		box-shadow: 0 0 var(--space-sm) var(--glow-color);
+	}
+
+	.avatar__orbit::before {
+		inset-block-start: var(--avatar-orbit-dot-offset);
+	}
+
+	.avatar__orbit::after {
+		inset-block-end: var(--avatar-orbit-dot-offset);
+		background: var(--color-info);
+	}
+
+	@keyframes avatar-spin {
+		to {
+			rotate: var(--turn-full);
+		}
+	}
+
+	@keyframes avatar-gradient {
+		to {
+			background-position: var(--gradient-end);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.avatar__monogram {
+			background: none;
+			color: CanvasText;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.avatar::before,
+		.avatar__orbit,
+		.avatar__monogram {
+			animation: none;
+		}
+	}
+}

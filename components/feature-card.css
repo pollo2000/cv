@@ -1,0 +1,64 @@
+/* components/feature-card.css
+ * Tarjeta de una característica: ícono, título y texto.
+ *   <article class="feature-card"> span.feature-card__icon > svg · h3.feature-card__title · p.feature-card__text </article>
+ * El ícono es decorativo (aria-hidden): el título lleva la información.
+ * Color del ícono por instancia: style="--feature-card-accent: var(--accent-5);
+ * --feature-card-on-accent: var(--color-text)".
+ */
+@layer components {
+	.feature-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-sm);
+		block-size: 100%;
+		padding: var(--card-padding);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		transition:
+			box-shadow var(--duration-slow) var(--ease-out),
+			transform var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.feature-card:hover {
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.feature-card__icon {
+		display: grid;
+		place-items: center;
+		inline-size: var(--feature-icon-box);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-md);
+		background: var(--feature-card-accent);
+		color: var(--feature-card-on-accent);
+	}
+
+	.feature-card__icon svg {
+		inline-size: var(--icon-size-lg);
+		block-size: var(--icon-size-lg);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: var(--icon-stroke);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.feature-card__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--text-h4);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+	}
+
+	.feature-card__text {
+		margin: 0;
+		color: var(--color-text-muted);
+		line-height: var(--line-height-body);
+	}
+}

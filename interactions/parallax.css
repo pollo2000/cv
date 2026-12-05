@@ -1,0 +1,17 @@
+/* interactions/parallax.css
+ * [data-parallax]: desplazamiento vertical con el scroll (propiedad translate).
+ * No lo pongas en el mismo elemento que appear o magnetic (usan translate): usa
+ * un envoltorio.
+ */
+@property --parallax-y {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@layer interactions {
+	[data-parallax] {
+		translate: 0 var(--parallax-y);
+		will-change: translate;
+	}
+}

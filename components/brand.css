@@ -1,0 +1,63 @@
+/* components/brand.css
+ * Marca del sitio: logotipo en un círculo de color + nombre.
+ * El SVG del logotipo usa fill="currentColor": toma el color de .brand__mark.
+ *  - .brand__logo: logotipo completo en imagen (<img> con alt = nombre de la
+ *    marca), en lugar de marca + nombre.
+ */
+@layer components {
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		color: var(--color-text);
+		font-family: var(--font-heading);
+		font-size: var(--text-h5);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-tight);
+		text-decoration: none;
+		border-radius: var(--radius-pill);
+	}
+
+	.brand:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.brand__mark {
+		display: grid;
+		place-items: center;
+		inline-size: var(--brand-mark-size);
+		aspect-ratio: var(--ratio-square);
+		padding: var(--space-2xs);
+		border-radius: var(--radius-circle);
+		background: var(--color-secondary);
+		color: var(--color-surface-raised);
+		transition: rotate var(--duration-slow) var(--ease-spring);
+	}
+
+	.brand__mark svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	.brand__logo {
+		display: block;
+		inline-size: auto;
+		block-size: var(--brand-logo-height);
+	}
+
+	@media (hover: hover) {
+		.brand:hover .brand__mark {
+			rotate: var(--brand-hover-rotation);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.brand:hover .brand__mark {
+				rotate: none;
+			}
+		}
+	}
+}

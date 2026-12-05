@@ -1,0 +1,10 @@
+/* sections/site-header.css
+ * Encabezado fijo arriba al hacer scroll. Solo posición: el aspecto es del .navbar.
+ */
+@layer sections {
+	.site-header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: var(--z-overlay);
+	}
+}

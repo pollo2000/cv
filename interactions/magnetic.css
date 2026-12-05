@@ -1,0 +1,26 @@
+/* interactions/magnetic.css
+ * [data-magnetic]: el elemento se acerca un poco al puntero.
+ * Usa la propiedad individual translate (no transform), así se combina con
+ * tilt (transform) y press (scale) sin pisarse.
+ * La transición la define el component (su lista de transition incluye
+ * translate): la interaction no la sobrescribe para no borrar las del component.
+ */
+
+/* Estado: lo escribe magnetic.js por instancia (inherits: false) */
+@property --magnetic-x {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@property --magnetic-y {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 0px;
+}
+
+@layer interactions {
+	[data-magnetic].is-attracted {
+		translate: var(--magnetic-x) var(--magnetic-y);
+	}
+}

@@ -1,0 +1,46 @@
+/* interactions/print.css
+ * Al imprimir: sin decoración ni controles, todo lo animado en su estado final.
+ *  - [data-print-hide]: nunca se imprime (navegación, botones flotantes…).
+ *  - Con print.js imprimiendo una sección, las demás [data-print-section] se ocultan.
+ */
+@layer interactions {
+	@media print {
+		[data-print-hide],
+		.cursor,
+		.toast-region,
+		.aurora {
+			display: none;
+		}
+
+		[data-print-target] [data-print-section]:not(.is-print-target) {
+			display: none;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation: none;
+			transition: none;
+		}
+
+		/* Misma especificidad que appear.css y split-text.css: gana por ir después */
+		[data-appear].is-appear-pending,
+		.is-split .split__char {
+			opacity: 1;
+			translate: none;
+			rotate: none;
+			scale: none;
+			transform: none;
+		}
+
+		.skill-meter.is-appear-pending .skill-meter__fill {
+			scale: var(--meter-value) 1;
+		}
+
+		.rating.is-appear-pending .rating__dot.is-on {
+			border-color: var(--color-primary);
+			background: var(--color-primary);
+			scale: none;
+		}
+	}
+}

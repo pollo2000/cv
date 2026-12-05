@@ -1,0 +1,11 @@
+/* components/divider.css
+ * Separador horizontal (<hr class="divider">).
+ */
+@layer components {
+	.divider {
+		inline-size: 100%;
+		margin: 0;
+		border: 0;
+		border-block-start: var(--border-width) solid var(--color-border);
+	}
+}

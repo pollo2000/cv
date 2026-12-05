@@ -1,0 +1,118 @@
+/* themes/tokio/tokens.css
+ * Neón: noche violeta con rosa eléctrico, y su versión de día lavanda.
+ * Dos paletas completas de la misma familia (D12):
+ *  - tokio-dia: modo claro;
+ *  - tokio: modo oscuro.
+ * Solo colores base, mezclas, fuentes, radios y sombras: los derivados (hover,
+ * active, disabled, *-bg, *-text, --focus-ring-color) se calculan en
+ * tokens/semantic.css y aquí no se declaran. Las --mix-*-text son la mezcla
+ * mínima que llega a 4.6:1 (margen sobre AA), medida como check.py.
+ */
+@layer tokens {
+	[data-theme="tokio-dia"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #F6F4FF;
+		--color-surface: #ECE9FB;
+		--color-surface-raised: #FFFFFF;
+		--color-overlay: rgba(23, 20, 43, 0.55);
+
+		/* ---------- Texto ---------- */
+		--color-text: #17142B;
+		--color-text-muted: #565077;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #D9D4F2;
+		--color-border-strong: #7E77A6;
+		--color-border-focus: #C2185F;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #C2185F;
+		--color-on-primary: #FFFFFF;
+		--color-secondary: #6246EA;
+
+		/* ---------- Estados ---------- */
+		--color-success: #0F766E;
+		--color-warning: #B45309;
+		--color-danger: #D92D2D;
+		--color-info: #2563EB;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 20%;
+		--mix-success-text: 13%;
+		--mix-warning-text: 18%;
+		--mix-danger-text: 22%;
+		--mix-info-text: 17%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Jost', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Rectas, como una terminal ---------- */
+		--radius-sm: 0;
+		--radius-md: 2px;
+		--radius-lg: 2px;
+		--radius-xl: 4px;
+		--radius-pill: 2px;
+		--radius-control-round: 2px;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(23, 20, 43, 0.10);
+		--shadow-md: 0 8px 24px rgba(23, 20, 43, 0.14);
+		--shadow-lg: 0 16px 48px rgba(23, 20, 43, 0.18);
+	}
+
+	[data-theme="tokio"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #0D0B1A;
+		--color-surface: #17142B;
+		--color-surface-raised: #1F1B3A;
+		--color-overlay: rgba(13, 11, 26, 0.7);
+
+		/* ---------- Texto ---------- */
+		--color-text: #F2F0FF;
+		--color-text-muted: #9C97C4;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #2C2750;
+		--color-border-strong: #736EA0;
+		--color-border-focus: #FF3E8E;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #C2185F;
+		--color-on-primary: #FFFFFF;
+		--color-secondary: #7B61FF;
+
+		/* ---------- Estados ---------- */
+		--color-success: #2DD4BF;
+		--color-warning: #FBBF24;
+		--color-danger: #FF5C5C;
+		--color-info: #60A5FA;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-hover: 8%;
+		--mix-primary-text: 27%;
+		--mix-secondary-text: 30%;
+		--mix-success-text: 0%;
+		--mix-warning-text: 0%;
+		--mix-danger-text: 0%;
+		--mix-info-text: 0%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Jost', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Rectas, como una terminal ---------- */
+		--radius-sm: 0;
+		--radius-md: 2px;
+		--radius-lg: 2px;
+		--radius-xl: 4px;
+		--radius-pill: 2px;
+		--radius-control-round: 2px;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+		--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+		--shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+	}
+}

@@ -1,0 +1,70 @@
+/* components/stat.css
+ * Cifra destacada con su etiqueta.
+ *   <div class="stat"> p.stat__value (> span[data-counter]) · p.stat__label </div>
+ * El número usa el degradado del tema recortado al texto (las dos -text cumplen AA).
+ */
+@layer components {
+	.stat {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3xs);
+		padding: var(--space-md);
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		transition:
+			translate var(--duration-slow) var(--ease-out),
+			box-shadow var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.stat:hover {
+			translate: 0 var(--lift-distance);
+			box-shadow: var(--shadow-md);
+		}
+	}
+
+	.stat__value {
+		margin: 0;
+		background: var(--text-gradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		font-family: var(--font-heading);
+		font-size: var(--text-h1);
+		font-weight: var(--weight-bold);
+		line-height: var(--line-height-display);
+		letter-spacing: var(--letter-spacing-tight);
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* .stat--text: el valor es una frase corta (un logro), no una cifra */
+	.stat--text .stat__value {
+		font-size: var(--text-h3);
+		line-height: var(--line-height-heading);
+	}
+
+	.stat__label {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+	}
+
+	@media (forced-colors: active) {
+		.stat__value {
+			background: none;
+			color: CanvasText;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.stat:hover {
+				translate: none;
+			}
+		}
+	}
+}

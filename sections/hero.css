@@ -1,0 +1,51 @@
+/* sections/hero.css
+ * Primera pantalla: contenido a un lado y composición visual al otro.
+ * En pantallas angostas las columnas se apilan solas (auto-fit, sin breakpoints).
+ *   section.hero > div.hero__content + div.hero__visual
+ *   .hero__visual apila sus hijos en una sola celda:
+ *     .hero__center (al centro), .hero__float--start (arriba a la izquierda),
+ *     .hero__float--end (abajo a la derecha).
+ */
+@layer sections {
+	.hero {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--hero-col-min)), 1fr));
+		align-items: center;
+		gap: var(--space-2xl);
+		min-block-size: calc(var(--hero-min-height) - var(--navbar-height));
+		max-inline-size: var(--container-wide);
+		margin-inline: auto;
+		padding: var(--space-xl) var(--section-padding-inline) var(--section-padding-block);
+	}
+
+	.hero__content {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-md);
+	}
+
+	.hero__visual {
+		display: grid;
+		place-items: center;
+		inline-size: var(--hero-visual-size);
+		aspect-ratio: var(--ratio-square);
+		justify-self: center;
+	}
+
+	.hero__visual > * {
+		grid-area: 1 / 1;
+	}
+
+	.hero__float {
+		z-index: var(--z-raised);
+		inline-size: var(--hero-photo-size);
+	}
+
+	.hero__float--start {
+		place-self: start;
+	}
+
+	.hero__float--end {
+		place-self: end;
+	}
+}

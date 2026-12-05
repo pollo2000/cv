@@ -1,0 +1,51 @@
+/* components/text.css
+ * Párrafos de texto corrido.
+ *  - .text: cuerpo de texto, con ancho de lectura cómodo.
+ *  - .text--lead: entradilla, más grande.
+ *  - .text--muted: secundario (AA contra bg y surface).
+ *  - .text--small: notas y créditos.
+ *  - .text__link: enlace dentro del texto.
+ */
+@layer components {
+	.text {
+		margin: 0;
+		max-inline-size: var(--measure-text);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-body);
+		font-weight: var(--weight-regular);
+		line-height: var(--line-height-body);
+		text-wrap: pretty;
+	}
+
+	.text--lead {
+		font-size: var(--text-h5);
+	}
+
+	.text--muted {
+		color: var(--color-text-muted);
+	}
+
+	.text--small {
+		font-size: var(--text-small);
+	}
+
+	.text__link {
+		color: var(--color-primary-text);
+		font-weight: var(--weight-medium);
+		text-decoration-thickness: var(--border-width);
+		text-underline-offset: var(--underline-offset);
+	}
+
+	@media (hover: hover) {
+		.text__link:hover {
+			text-decoration-color: var(--accent-line);
+		}
+	}
+
+	.text__link:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+		border-radius: var(--radius-sm);
+	}
+}

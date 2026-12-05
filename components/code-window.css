@@ -1,0 +1,130 @@
+/* components/code-window.css
+ * Ventana de editor con código resaltado (decorativa o de ejemplo).
+ *   <figure class="code-window">
+ *     div.code-window__bar > span.code-window__dot(--2|--3) ×3 · figcaption.code-window__title
+ *     pre.code-window__body > code > span.code-window__line (style="--line: 3") …
+ *   </figure>
+ * Resaltado con spans: __k palabra clave, __s cadena, __f función, __p propiedad,
+ * __n número o atributo, __c comentario. Todos con variantes -text (AA).
+ * Las líneas entran una tras otra al cargar; .code-window__caret parpadea.
+ */
+@layer components {
+	.code-window {
+		display: grid;
+		inline-size: 100%;
+		margin: 0;
+		overflow: hidden;
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		box-shadow: var(--shadow-lg);
+		text-align: start;
+		transition:
+			box-shadow var(--duration-slow) var(--ease-out),
+			transform var(--duration-slow) var(--ease-out);
+	}
+
+	.code-window__bar {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		padding: var(--space-xs) var(--space-sm);
+		border-block-end: var(--border-width) solid var(--color-border);
+		background: var(--color-surface);
+	}
+
+	.code-window__dot {
+		inline-size: var(--code-window-dot);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-circle);
+		background: var(--color-danger);
+	}
+
+	.code-window__dot--2 {
+		background: var(--color-warning);
+	}
+
+	.code-window__dot--3 {
+		background: var(--color-success);
+	}
+
+	.code-window__title {
+		margin-inline-start: auto;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--text-small);
+	}
+
+	.code-window__body {
+		margin: 0;
+		padding: var(--space-md);
+		overflow-x: auto;
+		font-family: var(--font-mono);
+		font-size: var(--text-code);
+		line-height: var(--line-height-code);
+		white-space: pre;
+		tab-size: var(--code-tab-size);
+	}
+
+	.code-window__line {
+		display: block;
+		animation: code-window-line var(--duration-slower) var(--ease-out) backwards;
+		animation-delay: calc(var(--line, 0) * var(--code-line-stagger));
+	}
+
+	.code-window__k {
+		color: var(--color-primary-text);
+		font-weight: var(--weight-semibold);
+	}
+
+	.code-window__s {
+		color: var(--color-success-text);
+	}
+
+	.code-window__f {
+		color: var(--color-info-text);
+	}
+
+	.code-window__p {
+		color: var(--color-secondary-text);
+	}
+
+	.code-window__n {
+		color: var(--color-warning-text);
+	}
+
+	.code-window__c {
+		color: var(--color-text-muted);
+		font-style: italic;
+	}
+
+	.code-window__caret {
+		display: inline-block;
+		inline-size: var(--caret-width);
+		block-size: var(--caret-height);
+		background: var(--color-primary);
+		vertical-align: text-bottom;
+		animation: code-window-caret var(--caret-blink) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	@keyframes code-window-line {
+		from {
+			opacity: 0;
+			translate: var(--code-line-shift) 0;
+		}
+	}
+
+	@keyframes code-window-caret {
+		to {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.code-window__line,
+		.code-window__caret {
+			animation: none;
+		}
+	}
+}

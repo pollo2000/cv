@@ -1,0 +1,71 @@
+/* components/chip.css
+ * Píldora pequeña.
+ *  - .chip: botón de filtro (<button class="chip" aria-pressed="false">).
+ *  - .chip--tag: etiqueta estática (tecnologías de un proyecto), no interactiva.
+ *  - .chip__count: número junto al texto.
+ */
+@layer components {
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		padding: var(--space-3xs) var(--space-sm);
+		border: var(--border-width) solid var(--color-border-strong);
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--color-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		white-space: nowrap;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			background-color var(--duration-base) var(--ease-standard),
+			border-color var(--duration-base) var(--ease-standard),
+			color var(--duration-base) var(--ease-standard),
+			translate var(--duration-slow) var(--ease-out),
+			scale var(--duration-fast) var(--ease-standard);
+	}
+
+	@media (hover: hover) {
+		.chip:hover {
+			background: var(--color-secondary-hover-bg);
+		}
+	}
+
+	.chip[aria-pressed="true"] {
+		border-color: var(--color-primary);
+		background: var(--color-primary);
+		color: var(--color-on-primary);
+	}
+
+	.chip:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.chip__count {
+		font-variant-numeric: tabular-nums;
+		opacity: var(--opacity-muted);
+	}
+
+	.chip--tag {
+		padding: var(--space-3xs) var(--space-xs);
+		border-color: var(--color-border);
+		background: var(--color-surface);
+		color: var(--color-text-muted);
+		font-weight: var(--weight-medium);
+		/* etiquetas largas (certificaciones) bajan de línea en pantallas angostas */
+		white-space: normal;
+		text-wrap: balance;
+		cursor: default;
+	}
+
+	@media (hover: hover) {
+		.chip--tag:hover {
+			background: var(--color-surface);
+		}
+	}
+}

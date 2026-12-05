@@ -1,0 +1,35 @@
+/* components/eyebrow.css
+ * Etiqueta corta en mayúsculas que va antes de un título ("Nuestra historia").
+ *  - .eyebrow: con una línea de acento a la izquierda.
+ *  - .eyebrow--plain: sin línea (dentro de tarjetas).
+ */
+@layer components {
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		margin: 0;
+		color: var(--color-primary-text);
+		font-family: var(--font-body);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-eyebrow);
+		text-transform: uppercase;
+	}
+
+	.eyebrow::before {
+		content: '';
+		inline-size: var(--space-lg);
+		block-size: var(--border-width);
+		background: var(--accent-line);
+	}
+
+	.eyebrow--plain {
+		letter-spacing: var(--letter-spacing-wide);
+	}
+
+	.eyebrow--plain::before {
+		content: none;
+	}
+}

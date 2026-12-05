@@ -1,0 +1,19 @@
+/* components/scroll-progress.css
+ * Barra fina arriba de la página que se llena con el scroll.
+ *   <div class="scroll-progress" data-scroll-progress="page" aria-hidden="true"></div>
+ * El avance (0…1) llega en --scroll-progress (lo escribe scroll-progress.js).
+ * Sin JS vale 0 y la barra no se ve: es decorativa.
+ */
+@layer components {
+	.scroll-progress {
+		position: fixed;
+		inset-block-start: 0;
+		inset-inline: 0;
+		z-index: var(--z-toast);
+		block-size: var(--scroll-progress-height);
+		background: var(--meter-gradient);
+		transform-origin: left center;
+		scale: var(--scroll-progress, 0) 1;
+		pointer-events: none;
+	}
+}

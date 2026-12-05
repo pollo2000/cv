@@ -1,0 +1,74 @@
+/* components/aurora.css
+ * Fondo decorativo: manchas de color difuminadas que derivan despacio y una
+ * rejilla de puntos que se desvanece hacia los bordes.
+ *   <div class="aurora" aria-hidden="true">
+ *     span.aurora__blob.aurora__blob--1 … --3 · span.aurora__grid
+ *   </div>
+ * Ocupa todo su contenedor posicionado (por ejemplo .stage__backdrop).
+ * Las manchas usan --aurora-1…3 (salen de los acentos del tema).
+ */
+@layer components {
+	.aurora {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.aurora__blob {
+		position: absolute;
+		inline-size: var(--aurora-size);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-circle);
+		background: var(--aurora-1);
+		opacity: var(--aurora-opacity);
+		filter: blur(var(--aurora-blur));
+		animation: aurora-drift var(--aurora-duration) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	.aurora__blob--1 {
+		inset: var(--aurora-pos-1);
+	}
+
+	.aurora__blob--2 {
+		inset: var(--aurora-pos-2);
+		background: var(--aurora-2);
+		animation-name: aurora-drift-alt;
+		animation-delay: var(--aurora-delay);
+	}
+
+	.aurora__blob--3 {
+		inset: var(--aurora-pos-3);
+		background: var(--aurora-3);
+		animation-direction: alternate-reverse;
+	}
+
+	.aurora__grid {
+		position: absolute;
+		inset: 0;
+		background-image: radial-gradient(var(--aurora-grid-color) var(--aurora-grid-dot), transparent var(--aurora-grid-dot));
+		background-size: var(--aurora-grid-size) var(--aurora-grid-size);
+		mask-image: var(--aurora-grid-mask);
+		-webkit-mask-image: var(--aurora-grid-mask);
+	}
+
+	@keyframes aurora-drift {
+		to {
+			translate: var(--aurora-drift-x) var(--aurora-drift-y);
+			scale: var(--aurora-scale);
+		}
+	}
+
+	@keyframes aurora-drift-alt {
+		to {
+			translate: var(--aurora-drift-x-neg) var(--aurora-drift-y-neg);
+			scale: var(--aurora-scale);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.aurora__blob {
+			animation: none;
+		}
+	}
+}

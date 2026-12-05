@@ -1,0 +1,117 @@
+/* themes/cappuccino/tokens.css
+ * Café con leche: crema cálida de día y espresso de noche.
+ * Dos paletas completas de la misma familia (D12):
+ *  - cappuccino: modo claro;
+ *  - cappuccino-noche: modo oscuro.
+ * Solo colores base, mezclas, fuentes, radios y sombras: los derivados (hover,
+ * active, disabled, *-bg, *-text, --focus-ring-color) se calculan en
+ * tokens/semantic.css y aquí no se declaran. Las --mix-*-text son la mezcla
+ * mínima que llega a 4.6:1 (margen sobre AA), medida como check.py.
+ */
+@layer tokens {
+	[data-theme="cappuccino"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #F3E9DC;
+		--color-surface: #FBF5EC;
+		--color-surface-raised: #FFFFFF;
+		--color-overlay: rgba(59, 42, 32, 0.55);
+
+		/* ---------- Texto ---------- */
+		--color-text: #3B2A20;
+		--color-text-muted: #6E5A4B;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #E4D5C3;
+		--color-border-strong: #8F7A68;
+		--color-border-focus: #6F4E37;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #6F4E37;
+		--color-on-primary: #FFFFFF;
+		--color-secondary: #C77B4B;
+
+		/* ---------- Estados ---------- */
+		--color-success: #4C9A6E;
+		--color-warning: #D6A343;
+		--color-danger: #C0564C;
+		--color-info: #4E82A8;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 52%;
+		--mix-success-text: 44%;
+		--mix-warning-text: 56%;
+		--mix-danger-text: 32%;
+		--mix-info-text: 36%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Fraunces', system-ui, serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Suaves y clásicas; botones en píldora ---------- */
+		--radius-sm: 6px;
+		--radius-md: 12px;
+		--radius-lg: 20px;
+		--radius-xl: 28px;
+		--radius-pill: 999px;
+		--radius-control-round: 50%;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(59, 42, 32, 0.10);
+		--shadow-md: 0 8px 24px rgba(59, 42, 32, 0.14);
+		--shadow-lg: 0 16px 48px rgba(59, 42, 32, 0.18);
+	}
+
+	[data-theme="cappuccino-noche"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #1E1612;
+		--color-surface: #2A201A;
+		--color-surface-raised: #342820;
+		--color-overlay: rgba(30, 22, 18, 0.7);
+
+		/* ---------- Texto ---------- */
+		--color-text: #F3E9DC;
+		--color-text-muted: #C4B09E;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #46372C;
+		--color-border-strong: #8C7765;
+		--color-border-focus: #E0A272;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #D9A06F;
+		--color-on-primary: #1E1612;
+		--color-secondary: #E07B53;
+
+		/* ---------- Estados ---------- */
+		--color-success: #6CC08F;
+		--color-warning: #E8B95A;
+		--color-danger: #EE7B6F;
+		--color-info: #7FB3D9;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 32%;
+		--mix-success-text: 0%;
+		--mix-warning-text: 0%;
+		--mix-danger-text: 10%;
+		--mix-info-text: 0%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Fraunces', system-ui, serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Suaves y clásicas; botones en píldora ---------- */
+		--radius-sm: 6px;
+		--radius-md: 12px;
+		--radius-lg: 20px;
+		--radius-xl: 28px;
+		--radius-pill: 999px;
+		--radius-control-round: 50%;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+		--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+		--shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+	}
+}

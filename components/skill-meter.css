@@ -1,0 +1,58 @@
+/* components/skill-meter.css
+ * Barra de nivel de una habilidad.
+ *   <div class="skill-meter" role="meter" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"
+ *        aria-labelledby="…" style="--meter-value: 0.9">
+ *     div.skill-meter__header > span.skill-meter__label + span.skill-meter__value
+ *     div.skill-meter__track > div.skill-meter__fill
+ *   </div>
+ * Con data-appear, la barra se llena al entrar en pantalla (mientras appear.js
+ * la tiene pendiente queda vacía). Sin JS se ve llena.
+ */
+@layer components {
+	.skill-meter {
+		display: grid;
+		gap: var(--space-2xs);
+		color: var(--color-text);
+		font-family: var(--font-body);
+	}
+
+	.skill-meter__header {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--space-sm);
+		font-size: var(--text-small);
+		font-weight: var(--weight-semibold);
+	}
+
+	.skill-meter__value {
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.skill-meter__track {
+		block-size: var(--meter-height);
+		overflow: hidden;
+		border-radius: var(--radius-pill);
+		background: var(--color-border);
+	}
+
+	.skill-meter__fill {
+		block-size: 100%;
+		border-radius: var(--radius-pill);
+		background: var(--meter-gradient);
+		transform-origin: left center;
+		scale: var(--meter-value) 1;
+		transition: scale var(--meter-duration) var(--ease-spring) var(--duration-slow);
+	}
+
+	.skill-meter.is-appear-pending .skill-meter__fill {
+		scale: 0 1;
+	}
+
+	@media (forced-colors: active) {
+		.skill-meter__fill {
+			background: CanvasText;
+		}
+	}
+}

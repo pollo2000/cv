@@ -1,0 +1,29 @@
+/* themes/matcha/fonts.css
+ * Fuentes self-hosted del tema (D4), subconjunto latin (español completo).
+ * Fraunces y Jost: SIL Open Font License 1.1, licencias en fonts/. Variables: un solo
+ * archivo cubre todos los pesos. El navegador solo descarga las que se usan.
+ * (@font-face no participa en la cascada: va fuera de @layer.)
+ */
+@font-face {
+	font-family: 'Fraunces';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('fonts/fraunces-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Fraunces';
+	font-style: italic;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('fonts/fraunces-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Jost';
+	font-style: normal;
+	font-weight: 300 700;
+	font-display: swap;
+	src: url('fonts/jost-latin.woff2') format('woff2');
+}

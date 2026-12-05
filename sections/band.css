@@ -1,0 +1,8 @@
+/* sections/band.css
+ * Banda a todo lo ancho (por ejemplo, una marquee con otro tema).
+ */
+@layer sections {
+	.band {
+		padding-block: var(--space-xl);
+	}
+}

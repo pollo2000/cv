@@ -1,0 +1,11 @@
+/* sections/cluster.css
+ * Fila que se envuelve: grupos de botones, etiquetas o datos.
+ */
+@layer sections {
+	.cluster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+}

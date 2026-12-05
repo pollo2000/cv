@@ -1,0 +1,118 @@
+/* themes/sakura/tokens.css
+ * Flor de cerezo: rosa pálido de día y ciruela de noche.
+ * Dos paletas completas de la misma familia (D12):
+ *  - sakura: modo claro;
+ *  - sakura-noche: modo oscuro.
+ * Solo colores base, mezclas, fuentes, radios y sombras: los derivados (hover,
+ * active, disabled, *-bg, *-text, --focus-ring-color) se calculan en
+ * tokens/semantic.css y aquí no se declaran. Las --mix-*-text son la mezcla
+ * mínima que llega a 4.6:1 (margen sobre AA), medida como check.py.
+ */
+@layer tokens {
+	[data-theme="sakura"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #FFF5F7;
+		--color-surface: #FFFAFB;
+		--color-surface-raised: #FFFFFF;
+		--color-overlay: rgba(58, 31, 43, 0.55);
+
+		/* ---------- Texto ---------- */
+		--color-text: #3A1F2B;
+		--color-text-muted: #7A5464;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #F4DCE3;
+		--color-border-strong: #A07887;
+		--color-border-focus: #A8325C;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #A8325C;
+		--color-on-primary: #FFFFFF;
+		--color-secondary: #E58FB0;
+
+		/* ---------- Estados ---------- */
+		--color-success: #3F8F5F;
+		--color-warning: #C98A2E;
+		--color-danger: #D0453A;
+		--color-info: #5B7FC7;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-hover: 6%;
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 50%;
+		--mix-success-text: 27%;
+		--mix-warning-text: 40%;
+		--mix-danger-text: 20%;
+		--mix-info-text: 28%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Jost', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Burbuja: lo más redondo posible ---------- */
+		--radius-sm: 14px;
+		--radius-md: 24px;
+		--radius-lg: 40px;
+		--radius-xl: 56px;
+		--radius-pill: 999px;
+		--radius-control-round: 50%;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(58, 31, 43, 0.10);
+		--shadow-md: 0 8px 24px rgba(58, 31, 43, 0.14);
+		--shadow-lg: 0 16px 48px rgba(58, 31, 43, 0.18);
+	}
+
+	[data-theme="sakura-noche"] {
+		/* ---------- Superficies ---------- */
+		--color-bg: #1C1218;
+		--color-surface: #271922;
+		--color-surface-raised: #31202B;
+		--color-overlay: rgba(28, 18, 24, 0.7);
+
+		/* ---------- Texto ---------- */
+		--color-text: #FCE9F0;
+		--color-text-muted: #CBA6B6;
+
+		/* ---------- Bordes ---------- */
+		--color-border: #45303C;
+		--color-border-strong: #8E6E7D;
+		--color-border-focus: #F48FB1;
+
+		/* ---------- Marca ---------- */
+		--color-primary: #F48FB1;
+		--color-on-primary: #1C1218;
+		--color-secondary: #B39DDB;
+
+		/* ---------- Estados ---------- */
+		--color-success: #6CC08F;
+		--color-warning: #E8B95A;
+		--color-danger: #F28B82;
+		--color-info: #90B4F0;
+
+		/* ---------- Mezclas: -text con la mínima que llega a 4.6:1 (las seis siempre) ---------- */
+		--mix-primary-text: 0%;
+		--mix-secondary-text: 13%;
+		--mix-success-text: 0%;
+		--mix-warning-text: 0%;
+		--mix-danger-text: 0%;
+		--mix-info-text: 0%;
+
+		/* ---------- Tipografía ---------- */
+		--font-heading: 'Jost', system-ui, sans-serif;
+		--font-body: 'DM Sans', system-ui, sans-serif;
+
+		/* ---------- Radios: Burbuja: lo más redondo posible ---------- */
+		--radius-sm: 14px;
+		--radius-md: 24px;
+		--radius-lg: 40px;
+		--radius-xl: 56px;
+		--radius-pill: 999px;
+		--radius-control-round: 50%;
+
+		/* ---------- Sombras ---------- */
+		--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+		--shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+		--shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+	}
+}

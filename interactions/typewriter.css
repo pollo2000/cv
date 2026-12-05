@@ -1,0 +1,27 @@
+/* interactions/typewriter.css
+ * Cursor que parpadea detrás del texto que escribe typewriter.js.
+ */
+@layer interactions {
+	[data-typewriter]::after {
+		content: '';
+		display: inline-block;
+		inline-size: var(--caret-width);
+		block-size: var(--caret-height);
+		margin-inline-start: var(--space-3xs);
+		background: currentColor;
+		vertical-align: text-bottom;
+		animation: typewriter-caret var(--caret-blink) var(--ease-in-out-sine) infinite alternate;
+	}
+
+	@keyframes typewriter-caret {
+		to {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-typewriter]::after {
+			animation: none;
+		}
+	}
+}

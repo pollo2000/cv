@@ -1,0 +1,158 @@
+/* components/project-card.css
+ * Tarjeta de un proyecto: imagen (o una composición) arriba, datos y enlaces.
+ *   <article class="project-card" style="--project-card-accent: var(--accent-2)">
+ *     div.project-card__media > img.project-card__img(--contain)
+ *     div.project-card__body > ul.project-card__meta > li.chip.chip--tag
+ *                              · h3.project-card__title · p.project-card__text
+ *     div.project-card__links > a.button.button--sm …
+ *   </article>
+ *  - .project-card__media--center: centra lo que tenga dentro (una .code-window, un logo).
+ *  - --project-card-accent: tinte del fondo de la imagen (decorativo).
+ * Se levanta en hover y la imagen hace zoom; su transition incluye transform
+ * para que tilt se anime suave.
+ */
+@layer components {
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		block-size: 100%;
+		overflow: hidden;
+		border: var(--border-width) solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-family: var(--font-body);
+		box-shadow: var(--shadow-sm);
+		transition:
+			box-shadow var(--duration-slow) var(--ease-out),
+			border-color var(--duration-slow) var(--ease-out),
+			translate var(--duration-slow) var(--ease-out),
+			transform var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.project-card:hover {
+			translate: 0 var(--lift-distance);
+			border-color: var(--color-border-strong);
+			box-shadow: var(--shadow-hover);
+		}
+	}
+
+	.project-card:focus-within {
+		border-color: var(--color-border-strong);
+	}
+
+	.project-card__media {
+		position: relative;
+		aspect-ratio: var(--ratio-project);
+		overflow: hidden;
+		border-block-end: var(--border-width) solid var(--color-border);
+		background: color-mix(in oklab, var(--project-card-accent) var(--tint-amount), var(--color-surface));
+		transition: background-color var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.project-card:hover .project-card__media {
+			background: color-mix(in oklab, var(--project-card-accent) var(--tint-amount-strong), var(--color-surface));
+		}
+	}
+
+	.project-card__media::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--project-card-overlay);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--duration-slow) var(--ease-out);
+	}
+
+	@media (hover: hover) {
+		.project-card:hover .project-card__media::after {
+			opacity: 1;
+		}
+	}
+
+	.project-card__media--center {
+		display: grid;
+		place-items: center;
+		padding: var(--space-md);
+	}
+
+	.project-card__img {
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		transition: scale var(--duration-slower) var(--ease-out);
+	}
+
+	.project-card__img--contain {
+		object-fit: contain;
+		padding: var(--space-xl);
+	}
+
+	.project-card__media > * {
+		transition: scale var(--duration-slower) var(--ease-spring);
+	}
+
+	@media (hover: hover) {
+		.project-card:hover .project-card__media > * {
+			scale: var(--project-card-zoom);
+		}
+	}
+
+	.project-card__body {
+		display: grid;
+		align-content: start;
+		gap: var(--space-xs);
+		flex-grow: 1;
+		padding: var(--space-md);
+	}
+
+	.project-card__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.project-card__title {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: var(--text-h4);
+		font-weight: var(--weight-semibold);
+		line-height: var(--line-height-heading);
+		letter-spacing: var(--letter-spacing-tight);
+	}
+
+	.project-card__text {
+		margin: 0;
+		color: var(--color-text-muted);
+		line-height: var(--line-height-body);
+		text-wrap: pretty;
+	}
+
+	.project-card__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2xs);
+		padding: 0 var(--space-md) var(--space-md);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		@media (hover: hover) {
+			.project-card:hover {
+				translate: none;
+			}
+		}
+
+		@media (hover: hover) {
+			.project-card:hover .project-card__media > * {
+				scale: none;
+			}
+		}
+	}
+}

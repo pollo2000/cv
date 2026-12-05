@@ -1,0 +1,91 @@
+/* components/field.css
+ * Campo de formulario con etiqueta flotante (solo CSS).
+ *   <div class="field">
+ *     input.field__control#id placeholder=" " (o textarea.field__control.field__control--area)
+ *     label.field__label[for=id]
+ *     p.field__error   ← se muestra cuando el campo es inválido tras interactuar (:user-invalid)
+ *   </div>
+ * El placeholder debe ser un espacio: así :placeholder-shown sabe si está vacío.
+ */
+@layer components {
+	.field {
+		position: relative;
+		display: grid;
+		gap: var(--space-3xs);
+		font-family: var(--font-body);
+	}
+
+	.field__control {
+		inline-size: 100%;
+		padding: var(--space-md) var(--space-sm) var(--space-2xs);
+		border: var(--border-width) solid var(--color-border-strong);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-raised);
+		color: var(--color-text);
+		font-size: var(--text-body);
+		line-height: var(--line-height-body);
+		transition:
+			border-color var(--duration-base) var(--ease-standard),
+			background-color var(--duration-base) var(--ease-standard);
+	}
+
+	.field__control--area {
+		min-block-size: var(--field-textarea-height);
+		resize: vertical;
+	}
+
+	@media (hover: hover) {
+		.field__control:hover {
+			border-color: var(--color-text-muted);
+		}
+	}
+
+	.field__control:focus-visible {
+		border-color: var(--color-primary);
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-offset);
+	}
+
+	.field__label {
+		position: absolute;
+		inset-block-start: var(--space-md);
+		inset-inline-start: var(--space-sm);
+		color: var(--color-text-muted);
+		font-size: var(--text-body);
+		line-height: var(--line-height-body);
+		transform-origin: left top;
+		pointer-events: none;
+		transition:
+			translate var(--duration-slow) var(--ease-spring),
+			scale var(--duration-slow) var(--ease-spring),
+			color var(--duration-base) var(--ease-standard);
+	}
+
+	.field__control:focus + .field__label,
+	.field__control:not(:placeholder-shown) + .field__label {
+		translate: 0 var(--field-label-lift);
+		scale: var(--field-label-scale);
+		color: var(--color-primary-text);
+	}
+
+	.field__error {
+		display: none;
+		margin: 0;
+		padding-inline: var(--space-sm);
+		color: var(--color-danger-text);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+	}
+
+	.field__control:user-invalid {
+		border-color: var(--color-danger);
+	}
+
+	.field__control:user-invalid + .field__label {
+		color: var(--color-danger-text);
+	}
+
+	.field:has(.field__control:user-invalid) .field__error {
+		display: block;
+	}
+}

@@ -1,0 +1,13 @@
+/* components/fab.css
+ * Contenedor de un botón flotante abajo a la derecha (volver arriba).
+ *   <div class="fab"> a.icon-button.icon-button--primary </div>
+ * Solo posición: el aspecto es del .icon-button que lleva dentro.
+ */
+@layer components {
+	.fab {
+		position: fixed;
+		inset-block-end: var(--fab-offset);
+		inset-inline-end: var(--fab-offset);
+		z-index: var(--z-overlay);
+	}
+}

@@ -1,0 +1,19 @@
+/* sections/auto-grid.css
+ * Rejilla responsiva intrínseca: tantas columnas como quepan de al menos
+ * --auto-grid-min. Sirve en un <ul> (quita los estilos de lista).
+ *  - .auto-grid--features: columnas más angostas.
+ */
+@layer sections {
+	.auto-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--auto-grid-min)), 1fr));
+		gap: var(--space-md);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.auto-grid--features {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--feature-grid-min)), 1fr));
+	}
+}

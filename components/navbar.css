@@ -1,0 +1,105 @@
+/* components/navbar.css
+ * Barra de navegación de vidrio: marca, enlaces y una acción.
+ *   <nav class="navbar"> .brand · ul.navbar__links > a.navbar__link · .navbar__action </nav>
+ *  - .navbar__tools: grupo de controles (idioma, modo, tema) en lugar de la acción.
+ *  - Enlace activo: aria-current="true" (lo pone scrollspy.js); subrayado que crece.
+ * En pantallas angostas los enlaces bajan a una segunda fila con scroll
+ * horizontal (sin JS, sin menú oculto). Es el único breakpoint: las variables
+ * CSS no funcionan dentro de @media.
+ */
+@layer components {
+	.navbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2xs) var(--space-md);
+		min-block-size: var(--navbar-height);
+		padding: var(--space-2xs) var(--section-padding-inline);
+		border-block-end: var(--border-width) solid var(--color-border);
+		background: var(--glass-bg);
+		backdrop-filter: blur(var(--glass-blur));
+		-webkit-backdrop-filter: blur(var(--glass-blur));
+		font-family: var(--font-body);
+	}
+
+	.navbar__links {
+		display: flex;
+		gap: var(--space-3xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.navbar__link {
+		position: relative;
+		display: block;
+		padding: var(--space-2xs) var(--space-sm);
+		border-radius: var(--radius-pill);
+		color: var(--color-text);
+		font-size: var(--text-small);
+		font-weight: var(--weight-medium);
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color var(--duration-base) var(--ease-standard),
+			color var(--duration-base) var(--ease-standard);
+	}
+
+	@media (hover: hover) {
+		.navbar__link:hover {
+			background: var(--color-secondary-hover-bg);
+		}
+	}
+
+	.navbar__link::after {
+		content: '';
+		position: absolute;
+		inset-inline: var(--space-sm);
+		inset-block-end: var(--space-3xs);
+		block-size: var(--underline-thickness);
+		border-radius: var(--radius-pill);
+		background: var(--color-primary);
+		scale: 0 1;
+		transition: scale var(--duration-slow) var(--ease-spring);
+	}
+
+	.navbar__link[aria-current="true"]::after {
+		scale: 1 1;
+	}
+
+	@media (hover: hover) {
+		.navbar__link:hover::after {
+			scale: 1 1;
+		}
+	}
+
+	.navbar__link[aria-current="true"] {
+		color: var(--color-primary-text);
+	}
+
+	.navbar__tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2xs);
+	}
+
+	.navbar__link:active {
+		background: var(--color-secondary-active-bg);
+	}
+
+	.navbar__link:focus-visible {
+		outline: var(--focus-ring-width) solid var(--focus-ring-color);
+		outline-offset: var(--focus-ring-inset);
+	}
+
+	@media (width < 56rem) {
+		.navbar__links {
+			order: 1;
+			flex-basis: 100%;
+		}
+	}
+}
