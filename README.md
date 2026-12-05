@@ -16,7 +16,7 @@ python -m http.server 8000
 - **Dos idiomas** (español/inglés) sin recargar: el español vive en el HTML y el inglés en `i18n/en.json`. La elección se recuerda.
 - **Seis familias de color con modo claro y oscuro** (12 paletas con contraste AA): selector en la barra (popover nativo) y tarjetas en la sección «Temas», que son temas anidados reales. Cada tema tiene además su propia escala de radios (`--radius-*` y `--radius-control-round` en `themes/*/tokens.css`), así que botones, tarjetas y campos cambian de forma.
 - **Animación en todo**: letras que entran en cascada, apariciones al hacer scroll (subir, de lado, zoom, giro 3D), parallax, typewriter, tarjetas que se inclinan e iluminan, botones magnéticos con onda, cursor que sigue al puntero, barra de progreso, filtro de proyectos con View Transition y encabezado que se esconde al bajar.
-- **CV** imprimible: el botón «Imprimir / guardar PDF» imprime solo esa sección y en un tema claro.
+- **CV en PDF**: el botón «Descargar CV (PDF)» baja `docs/roy-luna-cv.pdf`; para actualizarlo, reemplaza ese archivo.
 - Todo respeta `prefers-reduced-motion`, funciona con teclado y sin JS se ve completo (en español).
 - **Móvil**: los hover viven en `@media (hover: hover)`; en táctil, `interactions/touch.css` da el equivalente al tocar y `touch-note` muestra un aviso que se puede cerrar para los efectos que solo responden al mouse.
 

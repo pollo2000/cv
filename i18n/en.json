@@ -103,8 +103,8 @@
 	"cv": {
 		"eyebrow": "04 · Résumé",
 		"title": "My résumé",
-		"lead": "Everything important at a glance. You can print it or save it as a PDF: it comes out in a light theme, without the site's decoration.",
-		"print": "Print / save as PDF",
+		"lead": "Everything important at a glance. You can also download it as a PDF.",
+		"print": "Download résumé (PDF)",
 		"hire": "Hire me",
 		"profile": "Profile",
 		"role": "Software Development Engineering student · Freelance web developer",

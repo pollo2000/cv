@@ -1,5 +1,8 @@
 /* sections/cluster.css
  * Fila que se envuelve: grupos de botones, etiquetas o datos.
+ * Sirve en <div> o en <ul>/<ol> (sin viñetas ni sangría del navegador).
+ *  - .cluster--separated: un punto entre cada elemento (no antes del primero
+ *    ni después del último), por ejemplo entre los botones de redes.
  */
 @layer sections {
 	.cluster {
@@ -7,5 +10,22 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.cluster--separated > * {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.cluster--separated > * + *::before {
+		content: '';
+		inline-size: var(--badge-dot-size);
+		aspect-ratio: var(--ratio-square);
+		border-radius: var(--radius-circle);
+		background: var(--color-border-strong);
 	}
 }
