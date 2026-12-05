@@ -24,7 +24,8 @@ function attach(form) {
 		const data = new FormData(form)
 		const subject = data.get('subject') || `${data.get('name')}`
 		const body = `${data.get('message')}\n\n— ${data.get('name')} <${data.get('email')}>`
-		window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+		// En otra pestaña: si el correo se abre en un cliente web, la página no se cierra
+		window.open(`mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener')
 		notify(form.dataset.successMessage, 'success')
 		form.classList.remove('is-submitted')
 		form.reset()
